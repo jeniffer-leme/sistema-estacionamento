@@ -15,14 +15,26 @@ body {
     padding: 0 20px;
 }
 
+/* Cartão de boas-vindas */
+.boas-vindas {
+    margin-bottom: 24px;
+    padding: 28px 30px;
+    background: #11308f;
+    color: #fff;
+    border-bottom: 5px solid #f2c230;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(27, 34, 54, 0.12);
+}
+
 .boas-vindas h1 {
     margin: 0 0 4px;
-    font-size: 26px;
+    font-size: 28px;
+    font-weight: 600;
 }
 
 .boas-vindas p {
-    margin: 0 0 24px;
-    color: #5b6275;
+    margin: 0;
+    color: #dbe3ff;
 }
 
 /* Atalhos */
@@ -34,18 +46,36 @@ body {
 
 .atalho {
     display: block;
-    padding: 20px;
+    padding: 22px;
     background: #fff;
-    border-radius: 12px;
-    border-top: 5px solid #1946c9;
+    border-radius: 14px;
     box-shadow: 0 6px 18px rgba(27, 34, 54, 0.1);
     color: #1b2236;
     text-decoration: none;
-    transition: transform 0.15s;
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .atalho:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(27, 34, 54, 0.16);
+}
+
+.atalho:focus-visible {
+    outline: 3px solid #f2c230;
+    outline-offset: 3px;
+}
+
+.icone {
+    display: block;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 46px;
+    text-align: center;
 }
 
 .atalho strong {
@@ -54,18 +84,23 @@ body {
     font-size: 18px;
 }
 
-.atalho span {
+.atalho .desc {
     color: #5b6275;
     font-size: 14px;
 }
 
-.atalho.azul    { border-top-color: #1946c9; }
-.atalho.verde   { border-top-color: #0f766e; }
-.atalho.asfalto { border-top-color: #2b3240; }
+.atalho.azul .icone    { background: #1946c9; }
+.atalho.verde .icone   { background: #0f766e; }
+.atalho.asfalto .icone { background: #2b3240; }
 
 .sem-modulo {
     padding: 20px;
     background: #fff;
     border-radius: 12px;
     color: #5b6275;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atalho { transition: none; }
+    .atalho:hover { transform: none; }
 }
