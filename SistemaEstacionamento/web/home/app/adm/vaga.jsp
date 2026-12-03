@@ -23,6 +23,14 @@
 <%
     ArrayList<Vaga> lista = new VagaDAO().getAll();
     String ctx = request.getContextPath();
+
+    // Contadores do resumo
+    int livres = 0, ocupadas = 0, manutencao = 0;
+    for (Vaga v : lista) {
+        if ("LIVRE".equals(v.getStatus())) livres++;
+        else if ("OCUPADA".equals(v.getStatus())) ocupadas++;
+        else if ("MANUTENCAO".equals(v.getStatus())) manutencao++;
+    }
 %>
 
 <!DOCTYPE html>
@@ -41,8 +49,17 @@
             <div class="card asfalto">
 
                 <div class="card-topo">
-                    <h1>Vagas</h1>
+                    <div>
+                        <h1>Vagas</h1>
+                        <p class="sub"><%= lista.size() %> <%= lista.size() == 1 ? "vaga cadastrada" : "vagas cadastradas" %></p>
+                    </div>
                     <a href="<%= ctx %>/home/app/adm/vaga_form.jsp" class="btn btn-amarelo">+ Adicionar</a>
+                </div>
+                
+                <div class="resumo">
+                    <div class="resumo-item livre"><strong><%= livres %></strong><span>Livres</span></div>
+                    <div class="resumo-item ocupada"><strong><%= ocupadas %></strong><span>Ocupadas</span></div>
+                    <div class="resumo-item manutencao"><strong><%= manutencao %></strong><span>Em manutenção</span></div>
                 </div>
 
                 <div class="tabela-wrap">
@@ -59,20 +76,21 @@
                         <tbody>
                             <% if (lista.isEmpty()) { %>
                                 <tr>
-                                    <td colspan="5" class="vazio">Nenhuma vaga cadastrada.</td>
+                                    <td colspan="5" class="vazio">
+                                        Nenhuma vaga cadastrada. <br> 
+                                        Clique em <strong>+ Adicionar</strong> para criar a primeira.
+                                    </td>
                                 </tr>
                             <% } %>
 
-                            <% for (Vaga vg : lista) { %>
+                             <% for (Vaga vg : lista) {
+                                   String st = vg.getStatus() != null ? vg.getStatus().toLowerCase() : "";
+                            %>
                                 <tr>
                                     <td><span class="placa-vaga"><%= esc(vg.getNumero()) %></span></td>
                                     <td><%= esc(vg.getSetor()) %></td>
-                                    <td><%= rotulo(vg.getTipo()) %></td>
-                                    <td>
-                                        <span class="badge st-<%= vg.getStatus().toLowerCase() %>">
-                                            <%= rotulo(vg.getStatus()) %>
-                                        </span>
-                                    </td>
+                                    <td><span class="tipo"><%= rotulo(vg.getTipo()) %></span></td>
+                                    <td><span class="badge st-<%= st %>"><%= rotulo(vg.getStatus()) %></span></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar" href="<%= ctx %>/home/app/adm/vaga_form.jsp?id=<%= vg.getId() %>">Alterar</a>
                                         <a class="link-excluir" href="<%= ctx %>/home?task=vaga&action=delete&id=<%= vg.getId() %>"

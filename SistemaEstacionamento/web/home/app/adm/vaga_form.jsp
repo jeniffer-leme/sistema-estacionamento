@@ -26,6 +26,7 @@
         vg = new VagaDAO().getUnique(Integer.parseInt(id));
         if (vg != null) action = "update";
     }
+    boolean editando = (vg != null);
 
     String[] tipos = {"CARRO", "MOTO", "CAMINHAO", "PCD"};
     String[] statusLista = {"LIVRE", "OCUPADA", "MANUTENCAO"};
@@ -50,7 +51,10 @@
             <div class="card asfalto">
 
                 <div class="card-topo">
-                    <h1>Cadastro Vaga</h1>
+                    <div>
+                        <h1><%= editando ? "Editar vaga" : "Nova vaga" %></h1>
+                        <p class="sub">Número, setor, tipo e situação da vaga.</p>
+                    </div>
                 </div>
 
                 <div class="card-corpo">
@@ -58,35 +62,39 @@
 
                         <div class="input-group">
                             <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" id="id" name="id" value="<%= vg != null ? vg.getId() : "" %>" required <%= vg != null ? "readonly" : "" %>>
+                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? vg.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
+                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica esta vaga no sistema." %></p>
                         </div>
 
                         <div class="input-group">
                             <label for="numero">Número da vaga</label>
-                            <input type="text" id="numero" name="numero" maxlength="10" value="<%= vg != null ? esc(vg.getNumero()) : "" %>" required>
+                            <input type="text" id="numero" name="numero" maxlength="10" placeholder="Ex.: A-01" value="<%= editando ? esc(vg.getNumero()) : "" %>" required>
+                            <p class="dica">Cada número só pode ser usado uma vez.</p>
                         </div>
 
                         <div class="input-group">
                             <label for="setor">Setor</label>
-                            <input type="text" id="setor" name="setor" maxlength="30" value="<%= vg != null ? esc(vg.getSetor()) : "" %>" required>
+                            <input type="text" id="setor" name="setor" maxlength="30" placeholder="Ex.: Térreo" value="<%= editando ? esc(vg.getSetor()) : "" %>" required>
                         </div>
 
-                        <div class="input-group">
-                            <label for="tipo">Tipo</label>
-                            <select id="tipo" name="tipo">
-                                <% for (String t : tipos) { %>
-                                    <option value="<%= t %>" <%= t.equals(tipoAtual) ? "selected" : "" %>><%= rotulo(t) %></option>
-                                <% } %>
-                            </select>
-                        </div>
+                        <div class="linha-dupla">
+                            <div class="input-group">
+                                <label for="tipo">Tipo</label>
+                                <select id="tipo" name="tipo">
+                                    <% for (String t : tipos) { %>
+                                        <option value="<%= t %>" <%= t.equals(tipoAtual) ? "selected" : "" %>><%= rotulo(t) %></option>
+                                    <% } %>
+                                </select>
+                            </div>
 
-                        <div class="input-group">
-                            <label for="status">Status</label>
-                            <select id="status" name="status">
-                                <% for (String s : statusLista) { %>
-                                    <option value="<%= s %>" <%= s.equals(statusAtual) ? "selected" : "" %>><%= rotulo(s) %></option>
-                                <% } %>
-                            </select>
+                            <div class="input-group">
+                                <label for="status">Status</label>
+                                <select id="status" name="status">
+                                    <% for (String s : statusLista) { %>
+                                        <option value="<%= s %>" <%= s.equals(statusAtual) ? "selected" : "" %>><%= rotulo(s) %></option>
+                                    <% } %>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="acoes-form">
