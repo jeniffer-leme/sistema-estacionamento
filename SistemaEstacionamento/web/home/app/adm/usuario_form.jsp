@@ -17,6 +17,7 @@
         us = new UsuarioDAO().getUnique(Integer.parseInt(id));
         if (us != null) action = "update";
     }
+    boolean editando = (us != null);    
 %>
 
 <!DOCTYPE html>
@@ -35,7 +36,10 @@
             <div class="card">
 
                 <div class="card-topo">
-                    <h1>Cadastro Usuário</h1>
+                    <div>
+                        <h1><%= editando ? "Editar usuário" : "Novo usuário" %></h1>
+                        <p class="sub">Dados de acesso da pessoa ao sistema.</p>
+                    </div>
                 </div>
 
                 <div class="card-corpo">
@@ -43,27 +47,34 @@
 
                         <div class="input-group">
                             <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" id="id" name="id" value="<%= us != null ? us.getId() : "" %>" required <%= us != null ? "readonly" : "" %>>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="email">Email</label>
-                            <input type="text" id="email" name="email" value="<%= us != null ? esc(us.getEmail()) : "" %>">
+                            <input type="text" pattern="[0-9]*" id="id" name="id" placeholder="Somente números" value="<%= editando ? us.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
+                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "É com ele que a pessoa entra no sistema." %></p>
                         </div>
 
                         <div class="input-group">
                             <label for="nome">Nome</label>
-                            <input type="text" id="nome" name="nome" value="<%= us != null ? esc(us.getNome()) : "" %>">
+                            <input type="text" id="nome" name="nome"placeholder="Nome completo" value="<%= editando ? esc(us.getNome()) : "" %>">
                         </div>
+                        
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="text" id="email" name="email" placeholder="nome@exemplo.com" value="<%= editando ? esc(us.getEmail()) : "" %>">
+                        </div>
+
+                        
 
                         <div class="input-group">
                             <label for="senha">Senha</label>
-                            <input type="password" id="senha" name="senha" value="<%= us != null ? esc(us.getSenha()) : "" %>" required>
+                            <div class="senha-campo">
+                                <input type="password" id="senha" name="senha" placeholder="Digite a senha" value="<%= editando ? esc(us.getSenha()) : "" %>" required>
+                                <button type="button" class="btn-ver" id="btnVer">Mostrar</button>
+                            </div>
                         </div>
 
                         <div class="input-group">
                             <label for="tipo_usuario_id">Tipo Usuário Id</label>
-                            <input type="text" pattern="[0-9]*" id="tipo_usuario_id" name="tipo_usuario_id" value="<%= us != null ? us.getTipoUsuarioId() : "" %>" required>
+                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="tipo_usuario_id" name="tipo_usuario_id" placeholder="Id do tipo de usuário" value="<%= editando ? us.getTipoUsuarioId() : "" %>" required>
+                            <p class="dica">Use o Id de um tipo já cadastrado em Tipos Usuário.</p>
                         </div>
 
                         <div class="acoes-form">
@@ -76,6 +87,17 @@
 
             </div>
         </div>
+                        
+        <script>
+            var campo = document.getElementById("senha");
+            var botao = document.getElementById("btnVer");
+
+            botao.addEventListener("click", function () {
+                var oculta = campo.type === "password";
+                campo.type = oculta ? "text" : "password";
+                botao.textContent = oculta ? "Ocultar" : "Mostrar";
+            });
+        </script>
 
     </body>
 </html>

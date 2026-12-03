@@ -31,7 +31,10 @@
             <div class="card">
 
                 <div class="card-topo">
-                    <h1>Usuários</h1>
+                    <div>
+                        <h1>Usuários</h1>
+                        <p class="sub"><%= lista.size() %> <%= lista.size() == 1 ? "usuário cadastrado" : "usuários cadastrados" %></p>
+                    </div>
                     <a href="<%= ctx %>/home/app/adm/usuario_form.jsp" class="btn btn-amarelo">+ Adicionar</a>
                 </div>
 
@@ -42,17 +45,28 @@
                                 <th>Id</th>
                                 <th>Nome</th>
                                 <th>Email</th>
-                                <th>Tipo Usuário Id</th>
+                                <th>Tipo</th>
                                 <th class="col-acoes">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <% for (Usuario us : lista) { %>
+                            <% if (lista.isEmpty()) { %>
                                 <tr>
-                                    <td><%= us.getId() %></td>
-                                    <td><%= esc(us.getNome()) %></td>
-                                    <td><%= esc(us.getEmail()) %></td>
-                                    <td><%= us.getTipoUsuarioId() %></td>
+                                    <td colspan="5" class="vazio">
+                                        Nenhum usuário cadastrado.<br>
+                                        Clique em <strong>+ Adicionar</strong> para criar o primeiro.
+                                    </td>
+                                </tr>
+                            <% } %>
+
+                            <% for (Usuario us : lista) {
+                                   String ini = (us.getNome() != null && !us.getNome().isEmpty()) ? us.getNome().substring(0, 1).toUpperCase() : "?";
+                            %>
+                                <tr>
+                                    <td><span class="id-pill"><%= us.getId() %></span></td>
+                                    <td class="nome"><span class="avatar"><%= esc(ini) %></span><%= esc(us.getNome()) %></td>
+                                    <td class="email"><%= esc(us.getEmail()) %></td>
+                                    <td><span class="chip">Tipo <%= us.getTipoUsuarioId() %></span></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar"
                                            href="<%= ctx %>/home/app/adm/usuario_form.jsp?id=<%= us.getId() %>">Alterar</a>

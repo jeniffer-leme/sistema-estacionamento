@@ -19,7 +19,6 @@ body {
     max-width: 480px;
 }
 
-/* Cartão */
 .card {
     background: #fff;
     border-radius: 14px;
@@ -98,7 +97,6 @@ input[readonly] {
     color: #8a90a0;
 }
 
-/* Caixas de marcar dos módulos */
 label.check {
     display: flex;
     align-items: center;
@@ -186,7 +184,6 @@ label.check:focus-within {
 
 .acoes-form .btn-submit { flex: 1; }
 
-/* Tabela */
 .tabela-wrap {
     overflow-x: auto;
 }
@@ -247,7 +244,6 @@ td.nome {
     text-align: center;
 }
 
-/* Selos de módulo */
 .chip {
     display: inline-block;
     margin: 2px 6px 2px 0;
