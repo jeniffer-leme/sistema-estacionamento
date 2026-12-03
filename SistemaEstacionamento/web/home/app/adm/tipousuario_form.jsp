@@ -18,6 +18,7 @@
         tpUs = new TipoUsuarioDAO().getUnique(Integer.parseInt(id));
         if (tpUs != null) action = "update";
     }
+    boolean editando = (tpUs != null);
 %>
 
 <!DOCTYPE html>
@@ -36,37 +37,42 @@
             <div class="card">
 
                 <div class="card-topo">
-                    <h1>Cadastro Tipo Usuário</h1>
+                    <div>
+                        <h1><%= editando ? "Editar tipo de usuário" : "Novo tipo de usuário" %></h1>
+                        <p class="sub">Defina o nome e os módulos que este tipo pode acessar.</p>
+                    </div>
                 </div>
 
                 <div class="card-corpo">
+                    
                     <form action="<%= request.getContextPath() %>/home?task=tipousuario&action=<%= action %>" method="post">
 
                         <div class="input-group">
                             <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" value="<%= tpUs != null ? tpUs.getId() : "" %>" required <%= tpUs != null ? "readonly" : "" %>>
+                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? tpUs.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
+                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica este tipo." %></p>
                         </div>
 
                         <div class="input-group">
                             <label for="nome">Nome</label>
-                            <input type="text" id="nome" name="nome" value="<%= tpUs != null ? esc(tpUs.getNome()) : "" %>">
+                            <input type="text" id="nome" name="nome" placeholder="Ex: Gerente" value="<%= editando ? esc(tpUs.getNome()) : "" %>">
                         </div>
 
                         <div class="input-group">
                             <label>Módulos com acesso</label>
 
-                            <label class="check">
-                                <input type="checkbox" name="modulo_administrativo" value="S" <%= (tpUs != null && "S".equals(tpUs.getModuloAdministrativo())) ? "checked" : "" %>>
+                            <label class="check adm">
+                                <input type="checkbox" name="modulo_administrativo" value="S" <%= (editando && "S".equals(tpUs.getModuloAdministrativo())) ? "checked" : "" %>>
                                 Módulo Administrativo
                             </label>
 
-                            <label class="check">
-                                <input type="checkbox" name="modulo_atendimento" value="S" <%= (tpUs != null && "S".equals(tpUs.getModuloAtendimento())) ? "checked" : "" %>>
+                            <label class="check atend">
+                                <input type="checkbox" name="modulo_atendimento" value="S" <%= (editando && "S".equals(tpUs.getModuloAtendimento())) ? "checked" : "" %>>
                                 Módulo Atendimento
                             </label>
 
-                            <label class="check">
-                                <input type="checkbox" name="modulo_operacao" value="S" <%= (tpUs != null && "S".equals(tpUs.getModuloOperacao())) ? "checked" : "" %>>
+                            <label class="check oper">
+                                <input type="checkbox" name="modulo_operacao" value="S" <%= (editando && "S".equals(tpUs.getModuloOperacao())) ? "checked" : "" %>>
                                 Módulo Operação
                             </label>
                         </div>

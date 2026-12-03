@@ -19,6 +19,7 @@ body {
     max-width: 480px;
 }
 
+/* Cartão */
 .card {
     background: #fff;
     border-radius: 14px;
@@ -44,11 +45,17 @@ body {
     font-weight: 600;
 }
 
+.card-topo .sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #dbe3ff;
+}
+
 .card-corpo {
     padding: 28px 32px 32px;
 }
 
-/* Formulario */
+/* Formulário */
 .input-group {
     margin-bottom: 18px;
 }
@@ -70,6 +77,10 @@ input[type="text"] {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+input[type="text"]:hover {
+    border-color: #aab0bd;
+}
+
 input[type="text"]:focus {
     border-color: #1946c9;
     outline: none;
@@ -81,28 +92,49 @@ input[readonly] {
     color: #6b7280;
 }
 
+.dica {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #8a90a0;
+}
+
+/* Caixas de marcar dos módulos */
 label.check {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin: 0 0 8px;
-    padding: 10px 12px;
+    padding: 12px 14px;
     border: 1.5px solid #d3d6dd;
+    border-left: 5px solid #1946c9;
     border-radius: 8px;
-    font-weight: 500;
+    font-weight: 600;
+    color: #1b2236;
     cursor: pointer;
-}
-
-label.check:hover {
-    background: #f5f7ff;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 label.check input {
     width: 18px;
     height: 18px;
-    accent-color: #1946c9;
 }
 
+label.check.adm   { border-left-color: #1946c9; }
+label.check.atend { border-left-color: #0f766e; }
+label.check.oper  { border-left-color: #d9a400; }
+
+label.check.adm input   { accent-color: #1946c9; }
+label.check.atend input { accent-color: #0f766e; }
+label.check.oper input  { accent-color: #d9a400; }
+
+label.check:hover { background: #f5f7ff; }
+
+/* Quando marcada, o cartão inteiro fica destacado */
+label.check.adm:has(input:checked)   { background: #e4ebff; border-color: #1946c9; }
+label.check.atend:has(input:checked) { background: #dff3f1; border-color: #0f766e; }
+label.check.oper:has(input:checked)  { background: #fff4d6; border-color: #d9a400; }
+
+/* Botões */
 .btn {
     display: inline-block;
     padding: 12px 20px;
@@ -113,6 +145,14 @@ label.check input {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+}
+
+.btn:focus-visible,
+.link-alterar:focus-visible,
+.link-excluir:focus-visible,
+label.check:focus-within {
+    outline: 3px solid #f2c230;
+    outline-offset: 2px;
 }
 
 .btn-submit {
@@ -159,7 +199,7 @@ table {
 
 th {
     text-align: left;
-    padding: 12px 16px;
+    padding: 13px 18px;
     background: #f5f6fa;
     color: #555;
     font-weight: 600;
@@ -167,11 +207,20 @@ th {
 }
 
 td {
-    padding: 12px 16px;
+    padding: 14px 18px;
     border-bottom: 1px solid #eceef3;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
 tbody tr:hover { background: #f8f9ff; }
+
+td.nome {
+    font-weight: 600;
+}
 
 .col-acoes {
     text-align: right;
@@ -181,31 +230,57 @@ tbody tr:hover { background: #f8f9ff; }
 .vazio {
     text-align: center;
     color: #777;
-    padding: 28px 16px;
+    padding: 36px 16px;
+    line-height: 1.7;
 }
 
-/* Selo Sim/Não */
-.badge {
+/* Id em etiqueta */
+.id-pill {
     display: inline-block;
-    padding: 3px 10px;
+    min-width: 34px;
+    padding: 3px 9px;
+    background: #eef0f5;
+    border-radius: 6px;
+    color: #555;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Selos de módulo */
+.chip {
+    display: inline-block;
+    margin: 2px 6px 2px 0;
+    padding: 4px 11px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.badge.sim { background: #e3f6e8; color: #1e7a3a; }
-.badge.nao { background: #eef0f5; color: #777; }
+.chip.adm   { background: #e4ebff; color: #1946c9; }
+.chip.atend { background: #dff3f1; color: #0f766e; }
+.chip.oper  { background: #fff4d6; color: #8a6200; }
 
-/* Link tabela */
-.link-alterar,
-.link-excluir {
-    margin-left: 12px;
-    font-weight: 600;
-    text-decoration: none;
+.sem-modulos {
+    color: #999;
+    font-size: 13px;
 }
 
-.link-alterar { color: #1946c9; }
-.link-excluir { color: #b3261e; }
+/* Botões da tabela */
+.link-alterar,
+.link-excluir {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+}
 
-.link-alterar:hover,
-.link-excluir:hover { text-decoration: underline; }
+.link-alterar { background: #e4ebff; color: #1946c9; }
+.link-excluir { background: #fdecea; color: #b3261e; }
+
+.link-alterar:hover { background: #d3defd; }
+.link-excluir:hover { background: #fadbd7; }

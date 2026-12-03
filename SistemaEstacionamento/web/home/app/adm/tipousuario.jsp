@@ -10,11 +10,11 @@
                 .replace("\"", "&quot;").replace("'", "&#39;");
     }
 
-    // Mostra Sim ou Não com cor
-    private static String badge(String valor) {
+    // Mostra um selo só quando o módulo está ligado
+    private static String chip(String valor, String nome, String classe) {
         return "S".equals(valor)
-                ? "<span class=\"badge sim\">Sim</span>"
-                : "<span class=\"badge nao\">Não</span>";
+                ? "<span class=\"chip " + classe + "\">" + nome + "</span>"
+                : "";
     }
 %>
 
@@ -39,7 +39,10 @@
             <div class="card">
 
                 <div class="card-topo">
-                    <h1>Tipo Usuários</h1>
+                    <div>
+                        <h1>Tipo Usuários</h1>
+                        <p class="sub"><%= lista.size() %> <%= lista.size() == 1 ? "tipo cadastrado" : "tipos cadastrados" %></p>
+                    </div>
                     <a href="<%= ctx %>/home/app/adm/tipousuario_form.jsp" class="btn btn-amarelo">+ Adicionar</a>
                 </div>
 
@@ -49,26 +52,30 @@
                             <tr>
                                 <th>Id</th>
                                 <th>Nome</th>
-                                <th>Administrativo</th>
-                                <th>Atendimento</th>
-                                <th>Operação</th>
+                                <th>Módulos com acesso</th>
                                 <th class="col-acoes">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
                             <% if (lista.isEmpty()) { %>
                                 <tr>
-                                    <td colspan="6" class="vazio">Nenhum tipo de usuário cadastrado.</td>
+                                  <td colspan="4" class="vazio">
+                                    Nenhum tipo de usuário cadastrado.<br>
+                                    Clique em <strong>+ Adicionar</strong> para criar o primeiro.
+                                    </td>
                                 </tr>
                             <% } %>
 
-                            <% for (TipoUsuario usTp : lista) { %>
+                            <% for (TipoUsuario usTp : lista) {
+                                   String modulos = chip(usTp.getModuloAdministrativo(), "Administrativo", "adm")
+                                                  + chip(usTp.getModuloAtendimento(), "Atendimento", "atend")
+                                                  + chip(usTp.getModuloOperacao(), "Operação", "oper");
+                            %>
+                            
                                 <tr>
-                                    <td><%= usTp.getId() %></td>
-                                    <td><%= esc(usTp.getNome()) %></td>
-                                    <td><%= badge(usTp.getModuloAdministrativo()) %></td>
-                                    <td><%= badge(usTp.getModuloAtendimento()) %></td>
-                                    <td><%= badge(usTp.getModuloOperacao()) %></td>
+                                    <td><span class="id-pill"><%= usTp.getId() %></span></td>
+                                    <td class="nome"><%= esc(usTp.getNome()) %></td>
+                                    <td><%= modulos.isEmpty() ? "<span class=\"sem-modulos\">Nenhum</span>" : modulos %></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar"
                                            href="<%= ctx %>/home/app/adm/tipousuario_form.jsp?id=<%= usTp.getId() %>">Alterar</a>
