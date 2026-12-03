@@ -35,6 +35,7 @@
             <div class="login-topo">
                 <div class="logo">E</div>
                 <h1>Acesso ao Sistema</h1>
+                <p class="login-sub">Entre com seu ID e senha</p>
             </div>
 
             <div class="login-corpo">
@@ -47,13 +48,15 @@
 
                     <div class="input-group">
                         <label for="id">ID do usuário</label>
-                        <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" value="<%= esc(id) %>" placeholder="Digite apenas números" required>
+                         <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" value="<%= esc(id) %>" placeholder="Digite apenas números"
+                            autocomplete="username" required <%= id.isEmpty() ? "autofocus" : "" %>>
                     </div>
 
                     <div class="input-group">
                         <label for="senha">Senha</label>
                         <div class="senha-campo">
-                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
+                                autocomplete="current-password" required <%= id.isEmpty() ? "" : "autofocus" %>>
                             <button type="button" class="btn-ver" id="btnVer">Mostrar</button>
                         </div>
                     </div>
@@ -61,17 +64,19 @@
                     <button type="submit" class="btn-submit">Entrar</button>
 
                 </form>
+            <p class="login-rodape">Controle de estacionamento</p>
             </div>
         </div>
-            <script>
-                var campo = document.getElementById("senha");
-                var botao = document.getElementById("btnVer");
 
-                botao.addEventListener("click", function () {
-                    var oculta = campo.type === "password";
-                    campo.type = oculta ? "text" : "password";
-                    botao.textContent = oculta ? "Ocultar" : "Mostrar";
-                });
-            </script>
+        <script>
+            var campo = document.getElementById("senha");
+            var botao = document.getElementById("btnVer");
+
+            botao.addEventListener("click", function () {
+                var oculta = campo.type === "password";
+                campo.type = oculta ? "text" : "password";
+                botao.textContent = oculta ? "Ocultar" : "Mostrar";
+            });
+        </script>
     </body>
 </html>
