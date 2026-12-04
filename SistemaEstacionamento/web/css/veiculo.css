@@ -1,0 +1,274 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #eceae6;
+    color: #1b2236;
+}
+
+.pagina {
+    max-width: 900px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.pagina.estreita {
+    max-width: 480px;
+}
+
+/* Cartão */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(27, 34, 54, 0.12);
+}
+
+.card-topo {
+    background: #c2570c;
+    color: #fff;
+    padding: 20px 28px;
+    border-bottom: 5px solid #f2c230;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.card-topo h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.card-topo .sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #ffe3cc;
+}
+
+.card-corpo {
+    padding: 28px 32px 32px;
+}
+
+/* Formulário */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #d3d6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:hover,
+select:hover {
+    border-color: #aab0bd;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: #c2570c;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(194, 87, 12, 0.18);
+}
+
+input[readonly] {
+    background: #f3f4f7;
+    color: #6b7280;
+}
+
+input.maiusculo {
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.dica {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #8a90a0;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:focus-visible,
+.link-alterar:focus-visible,
+.link-excluir:focus-visible {
+    outline: 3px solid #f2c230;
+    outline-offset: 2px;
+}
+
+.btn-submit {
+    background: #c2570c;
+    color: #fff;
+    border-bottom: 3px solid #8f3f06;
+}
+
+.btn-submit:hover { background: #d96a1b; }
+
+.btn-claro {
+    background: #eef0f5;
+    color: #444;
+}
+
+.btn-claro:hover { background: #e0e3eb; }
+
+.btn-amarelo {
+    padding: 9px 16px;
+    background: #f2c230;
+    color: #1b2236;
+}
+
+.btn-amarelo:hover { background: #ffd24d; }
+
+.acoes-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.acoes-form .btn-submit { flex: 1; }
+
+/* Tabela */
+.tabela-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    padding: 13px 18px;
+    background: #f5f6fa;
+    color: #555;
+    font-weight: 600;
+    border-bottom: 1px solid #e2e5ec;
+}
+
+td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #eceef3;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover { background: #fffaf5; }
+
+td.modelo {
+    font-weight: 600;
+}
+
+.col-acoes {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.vazio {
+    text-align: center;
+    color: #777;
+    padding: 36px 16px;
+    line-height: 1.7;
+}
+
+/* Placa do veículo */
+.placa-veic {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 2px solid #1b2236;
+    border-top: 7px solid #1946c9;
+    border-radius: 6px;
+    background: #fff;
+    color: #1b2236;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Tipo do veículo */
+.tipo {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: #fdeedd;
+    color: #8f3f06;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Cliente dono do veículo */
+.chip {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: #ece4f8;
+    color: #6a3fb5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Botões da tabela */
+.link-alterar,
+.link-excluir {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.link-alterar { background: #fdeedd; color: #8f3f06; }
+.link-excluir { background: #fdecea; color: #b3261e; }
+
+.link-alterar:hover { background: #fadfc4; }
+.link-excluir:hover { background: #fadbd7; }
+
+/* Celular */
+@media (max-width: 520px) {
+    .linha-dupla { grid-template-columns: 1fr; }
+}
