@@ -16,6 +16,8 @@ import model.Usuario;
 import model.UsuarioDAO;
 import model.Vaga;
 import model.VagaDAO;
+import model.Veiculo;
+import model.VeiculoDAO;
 
 public class FrontController extends HttpServlet {
     
@@ -39,6 +41,8 @@ public class FrontController extends HttpServlet {
                 case "vaga": doGetVaga(req, resp); break;
                 
                 case "cliente": doGetCliente(req, resp); break;
+                
+                case "veiculo": doGetVeiculo(req, resp); break;
 
                 case null:
                 default:
@@ -71,6 +75,8 @@ public class FrontController extends HttpServlet {
                 case "vaga": doPostVaga(req, resp); break;
                 
                 case "cliente": doPostCliente(req, resp); break;
+                
+                case "veiculo": doPostVeiculo(req, resp); break;
 
                 case null:
                 default:
@@ -107,6 +113,7 @@ public class FrontController extends HttpServlet {
         
     }
     
+    // Administrador
     private void doGetTipoUsuario(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         String action = req.getParameter("action");
@@ -170,6 +177,7 @@ public class FrontController extends HttpServlet {
         
     }
     
+    // Atendimento
     private void doGetCliente(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         String action = req.getParameter("action");
@@ -187,6 +195,27 @@ public class FrontController extends HttpServlet {
         }
         
         req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
+        
+        
+    }
+    
+    private void doGetVeiculo(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action");
+        
+        if( ( action != null ) && ( action.equals("delete") ) ) {
+            
+            int id = Integer.parseInt( req.getParameter("id") );
+            
+            Veiculo ve = new Veiculo(id); // bean
+            
+            VeiculoDAO dao = new VeiculoDAO(); // dao
+            
+            dao.delete(ve);
+            
+        }
+        
+        req.getRequestDispatcher("/home/app/atendimento/veiculo.jsp").forward(req, resp);
         
         
     }
@@ -231,6 +260,7 @@ public class FrontController extends HttpServlet {
         
     }
     
+    // Administrador
     private void doPostTipoUsuario(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         String action = req.getParameter("action"); // new || update
@@ -317,6 +347,7 @@ public class FrontController extends HttpServlet {
         
     }
     
+    // Atendimento
     private void doPostCliente(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         String action = req.getParameter("action"); // new || update
@@ -341,6 +372,35 @@ public class FrontController extends HttpServlet {
         if( action.equals("update") ) dao.update( ct );
         
         req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
+        
+    }
+    
+    private void doPostVeiculo(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action"); // new || update
+        
+        int id = Integer.parseInt( req.getParameter("id") );
+        String placa = req.getParameter("placa"); // sem o tratamento do vazio como null
+        String modelo = req.getParameter("modelo");
+        String cor = req.getParameter("cor");
+        String tipo = req.getParameter("tipo");
+        int clienteId = Integer.parseInt( req.getParameter("cliente_id") );
+        
+        Veiculo ve = new Veiculo(id); // bean
+        ve.setPlaca(placa);
+        ve.setModelo(modelo);
+        ve.setCor(cor);
+        ve.setTipo(tipo);
+        ve.setClienteId(clienteId);
+        
+        
+        VeiculoDAO dao = new VeiculoDAO(); // dao
+        
+        if( action.equals("new") ) dao.insert( ve );
+        
+        if( action.equals("update") ) dao.update( ve );
+        
+        req.getRequestDispatcher("/home/app/atendimento/veiculo.jsp").forward(req, resp);
         
     }
     

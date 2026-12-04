@@ -1,17 +1,113 @@
-<%-- 
-    Document   : veiculo_form
-    Created on : 14 de nov. de 2026, 12:01:18
-    Author     : USER
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.util.ArrayList" %>
+<%@page import="model.Veiculo" %>
+<%@page import="model.VeiculoDAO" %>
+
+<%!
+    private static String esc(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
+    private static String rotulo(String s) {
+        if (s == null || s.isEmpty()) return "";
+        if (s.equals("CAMINHAO")) return "Caminhão";
+        return s.substring(0, 1) + s.substring(1).toLowerCase();
+    }
+%>
+
+<%
+    String action = "new";
+    Veiculo ve = null;
+    String id = request.getParameter("id");
+    if (id != null) {
+        ve = new VeiculoDAO().getUnique(Integer.parseInt(id));
+        if (ve != null) action = "update";
+    }
+    boolean editando = (ve != null);
+
+    String[] tipos = {"CARRO", "MOTO", "CAMINHAO"};
+    String tipoAtual = editando ? ve.getTipo() : "";
+%>
+
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cadastro Veículo</title>
+        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/veiculo.css">
     </head>
     <body>
-        <h1>Hello World!</h1>
+        
+        <%@include file="/home/app/modulos.jsp"%>
+
+        <div class="pagina estreita">
+            <div class="card">
+
+                <div class="card-topo">
+                    <div>
+                        <h1><%= editando ? "Editar veículo" : "Novo veículo" %></h1>
+                        <p class="sub">Dados do veículo e de quem é o dono.</p>
+                    </div>
+                </div>
+                        
+            <div class="card-corpo">
+                <form action="<%= request.getContextPath() %>/home?task=veiculo&action=<%= action %>" method="post">
+
+                    <div class="input-group">
+                        <label for="id">Id</label>
+                        <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? ve.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
+                        <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica este veículo." %></p>
+                    </div>
+                    
+                    <div class="linha-dupla">
+                        <div class="input-group">
+                            <label for="placa">Placa</label>
+                            <input type="text" id="placa" name="placa" maxlength="7" pattern="[A-Za-z0-9]{7}" title="7 letras ou números, sem hífen" placeholder="ABC1D23" class="maiusculo" oninput="this.value = this.value.toUpperCase()" value="<%= editando ? esc(ve.getPlaca()) : "" %>" required>
+                        </div>
+                        
+                        <div class="input-group">
+                                <label for="tipo">Tipo</label>
+                                <select id="tipo" name="tipo">
+                                    <% for (String t : tipos) { %>
+                                        <option value="<%= t %>" <%= t.equals(tipoAtual) ? "selected" : "" %>><%= rotulo(t) %></option>
+                                    <% } %>
+                                </select>
+                            </div>
+                        </div>
+                                
+                        <div class="linha-dupla">
+                            <div class="input-group">
+                                <label for="modelo">Modelo</label>
+                                <input type="text" id="modelo" name="modelo" maxlength="60" placeholder="Ex: Onix" value="<%= editando ? esc(ve.getModelo()) : "" %>" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="cor">Cor</label>
+                                <input type="text" id="cor" name="cor" maxlength="30" placeholder="Ex: Prata" value="<%= editando ? esc(ve.getCor()) : "" %>" required>
+                            </div>
+                        </div>
+                            
+                        <div class="input-group">
+                            <label for="cliente_id">Cliente Id</label>
+                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="cliente_id" name="cliente_id"
+                                   placeholder="Id do cliente"
+                                   value="<%= editando ? ve.getClienteId() : "" %>" required>
+                            <p class="dica">Use o Id de um cliente já cadastrado.</p>
+                        </div>
+
+                        <div class="acoes-form">
+                            <button type="submit" class="btn btn-submit">Salvar</button>
+                            <a href="<%= request.getContextPath() %>/home/app/atendimento/veiculo.jsp" class="btn btn-claro">Cancelar</a>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        
     </body>
 </html>
