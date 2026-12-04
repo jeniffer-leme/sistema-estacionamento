@@ -8,6 +8,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.Cliente;
+import model.ClienteDAO;
 import model.TipoUsuario;
 import model.TipoUsuarioDAO;
 import model.Usuario;
@@ -35,6 +37,8 @@ public class FrontController extends HttpServlet {
                 case "usuario": doGetUsuario(req, resp); break;
                 
                 case "vaga": doGetVaga(req, resp); break;
+                
+                case "cliente": doGetCliente(req, resp); break;
 
                 case null:
                 default:
@@ -65,6 +69,8 @@ public class FrontController extends HttpServlet {
                 case "usuario": doPostUsuario(req, resp); break;
                 
                 case "vaga": doPostVaga(req, resp); break;
+                
+                case "cliente": doPostCliente(req, resp); break;
 
                 case null:
                 default:
@@ -160,6 +166,27 @@ public class FrontController extends HttpServlet {
         }
         
         req.getRequestDispatcher("/home/app/adm/vaga.jsp").forward(req, resp);
+        
+        
+    }
+    
+    private void doGetCliente(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action");
+        
+        if( ( action != null ) && ( action.equals("delete") ) ) {
+            
+            int id = Integer.parseInt( req.getParameter("id") );
+            
+            Cliente ct = new Cliente(id); // bean
+            
+            ClienteDAO dao = new ClienteDAO(); // dao
+            
+            dao.delete(ct);
+            
+        }
+        
+        req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
         
         
     }
@@ -287,6 +314,33 @@ public class FrontController extends HttpServlet {
         if( action.equals("update") ) dao.update( vg );
         
         req.getRequestDispatcher("/home/app/adm/vaga.jsp").forward(req, resp);
+        
+    }
+    
+    private void doPostCliente(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action"); // new || update
+        
+        int id = Integer.parseInt( req.getParameter("id") );
+        String nome = req.getParameter("nome"); // sem o tratamento do vazio como null
+        String cpf = req.getParameter("cpf");
+        String telefone = req.getParameter("telefone");
+        String email = req.getParameter("email");
+        
+        Cliente ct = new Cliente(id); // bean
+        ct.setNome(nome);
+        ct.setCpf(cpf);
+        ct.setTelefone(telefone);
+        ct.setEmail(email);
+        
+        
+        ClienteDAO dao = new ClienteDAO(); // dao
+        
+        if( action.equals("new") ) dao.insert( ct );
+        
+        if( action.equals("update") ) dao.update( ct );
+        
+        req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
         
     }
     

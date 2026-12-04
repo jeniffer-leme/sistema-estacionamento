@@ -1,17 +1,95 @@
-<%-- 
-    Document   : cliente
-    Created on : 14 de nov. de 2026, 12:00:45
-    Author     : USER
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.util.ArrayList" %>
+<%@page import="model.Cliente" %>
+<%@page import="model.ClienteDAO" %>
+
+<%!
+    private static String esc(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
+    // Mostra o dado ou um traço discreto quando está vazio
+    private static String dado(String s) {
+        return (s == null || s.isEmpty()) ? "<span class=\"sem-dado\">-</span>" : esc(s);
+    }
+%>
+
+<%
+    ArrayList<Cliente> lista = new ClienteDAO().getAll();
+    String ctx = request.getContextPath();
+%>
+
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cliente</title>
+        <link rel="stylesheet" href="<%= ctx %>/css/cliente.css">
     </head>
     <body>
-        <h1>Hello World!</h1>
+        
+        <%@include file="/home/app/modulos.jsp"%>
+        
+        <div class="pagina">
+            <div class="card">
+
+                <div class="card-topo">
+                    <div>
+                        <h1>Clientes</h1>
+                        <p class="sub"><%= lista.size() %> <%= lista.size() == 1 ? "cliente cadastrado" : "clientes cadastrados" %></p>
+                    </div>
+                    <a href="<%= ctx %>/home/app/atendimento/cliente_form.jsp" class="btn btn-amarelo">+ Adicionar</a>
+                </div>
+        
+        <div class="tabela-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Telefone</th>
+                                <th>Email</th>
+                                <th class="col-acoes">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (lista.isEmpty()) { %>
+                                <tr>
+                                    <td colspan="6" class="vazio">
+                                        Nenhum cliente cadastrado.<br>
+                                        Clique em <strong>+ Adicionar</strong> para cadastrar o primeiro.
+                                    </td>
+                                </tr>
+                            <% } %>
+
+                            <% for (Cliente ct : lista) {
+                                   String ini = (ct.getNome() != null && !ct.getNome().isEmpty()) ? ct.getNome().substring(0, 1).toUpperCase() : "?";
+                            %>
+                                <tr>
+                                    <td><span class="id-pill"><%= ct.getId() %></span></td>
+                                    <td class="nome"><span class="avatar"><%= esc(ini) %></span><%= esc(ct.getNome()) %></td>
+                                    <td class="nowrap"><%= esc(ct.getCpf()) %></td>
+                                    <td class="nowrap"><%= esc(ct.getTelefone()) %></td>
+                                    <td class="email"><%= dado(ct.getEmail()) %></td>
+                                    <td class="col-acoes">
+                                        <a class="link-alterar"
+                                           href="<%= ctx %>/home/app/atendimento/cliente_form.jsp?id=<%= ct.getId() %>">Alterar</a>
+                                        <a class="link-excluir"
+                                           href="<%= ctx %>/home?task=cliente&action=delete&id=<%= ct.getId() %>"
+                                           onclick="return confirm('Deseja realmente excluir o Cliente <%= ct.getId() %>?')">Excluir</a>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+                        
     </body>
 </html>

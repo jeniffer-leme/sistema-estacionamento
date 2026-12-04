@@ -7,6 +7,7 @@
         Usuario usuarioSessao = (Usuario) session.getAttribute("usuario_sessao");
         nomeUsuarioSessao = usuarioSessao.getId() + " " + usuarioSessao.getNome();
     }
+    nomeUsuarioSessao = nomeUsuarioSessao.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
 
     TipoUsuario tipoUsuarioSessao = null;
     if( ( session != null ) && ( session.getAttribute("tipo_usuario_sessao") != null ) ) {
@@ -14,6 +15,7 @@
     }
 
     boolean ehAdministrador = ( tipoUsuarioSessao != null ) && "S".equals( tipoUsuarioSessao.getModuloAdministrativo() );
+    boolean ehAtendimento   = ( tipoUsuarioSessao != null ) && "S".equals( tipoUsuarioSessao.getModuloAtendimento() );
 
     String menuCtx = request.getContextPath();
     String uri = request.getRequestURI();
@@ -41,6 +43,11 @@
             <a class="menu-link <%= uri.contains("/vaga") ? "ativo" : "" %>"
                href="<%= menuCtx %>/home/app/adm/vaga.jsp">Vagas</a>
         <% } %>
+        
+        <% if( ehAtendimento ) { %>
+            <a class="menu-link <%= uri.contains("/cliente") ? "ativo" : "" %>"
+               href="<%= menuCtx %>/home/app/atendimento/cliente.jsp">Clientes</a>
+        <% } %> 
 
         <span class="menu-espaco"></span>
 

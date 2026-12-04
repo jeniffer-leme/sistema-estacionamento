@@ -1,7 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
@@ -13,11 +11,11 @@
     <body>
 
         <%@include file="/home/app/modulos.jsp"%>
-        
+
         <%
             String primeiroNome = nomeUsuarioSessao.contains(" ")
-            ? nomeUsuarioSessao.substring(nomeUsuarioSessao.indexOf(" ") + 1)
-            : nomeUsuarioSessao;
+                    ? nomeUsuarioSessao.substring(nomeUsuarioSessao.indexOf(" ") + 1)
+                    : nomeUsuarioSessao;
         %>
 
         <div class="pagina">
@@ -27,26 +25,40 @@
                 <p>Escolha uma opção para começar.</p>
             </div>
 
-            <% if( ehAdministrador ) { %>
+            <% if( ehAdministrador || ehAtendimento ) { %>
                 <div class="atalhos">
 
-                    <a class="atalho azul" href="<%= menuCtx %>/home/app/adm/tipousuario.jsp">
-                        <span class="icone">T</span>
-                        <strong>Tipos Usuário</strong>
-                        <span>Perfis e módulos de acesso</span>
-                    </a>
+                    <% if( ehAdministrador ) { %>
 
-                    <a class="atalho verde" href="<%= menuCtx %>/home/app/adm/usuario.jsp">
-                        <span class="icone">U</span>
-                        <strong>Usuários</strong>
-                        <span>Quem pode entrar no sistema</span>
-                    </a>
+                        <a class="atalho azul" href="<%= menuCtx %>/home/app/adm/tipousuario.jsp">
+                            <span class="icone">T</span>
+                            <strong>Tipos Usuário</strong>
+                            <span class="desc">Perfis e módulos de acesso</span>
+                        </a>
 
-                    <a class="atalho asfalto" href="<%= menuCtx %>/home/app/adm/vaga.jsp">
-                        <span class="icone">V</span>
-                        <strong>Vagas</strong>
-                        <span>Setores, tipos e status</span>
-                    </a>
+                        <a class="atalho verde" href="<%= menuCtx %>/home/app/adm/usuario.jsp">
+                            <span class="icone">U</span>
+                            <strong>Usuários</strong>
+                            <span class="desc">Quem pode entrar no sistema</span>
+                        </a>
+
+                        <a class="atalho asfalto" href="<%= menuCtx %>/home/app/adm/vaga.jsp">
+                            <span class="icone">V</span>
+                            <strong>Vagas</strong>
+                            <span class="desc">Setores, tipos e status</span>
+                        </a>
+
+                    <% } %>
+
+                    <% if( ehAtendimento ) { %>
+
+                        <a class="atalho roxo" href="<%= menuCtx %>/home/app/atendimento/cliente.jsp">
+                            <span class="icone">C</span>
+                            <strong>Clientes</strong>
+                            <span class="desc">Cadastro e contato</span>
+                        </a>
+
+                    <% } %>
 
                 </div>
             <% } else { %>

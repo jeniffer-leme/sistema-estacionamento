@@ -15,7 +15,6 @@ body {
     padding: 0 20px;
 }
 
-/* Cartão de boas-vindas */
 .boas-vindas {
     margin-bottom: 24px;
     padding: 28px 30px;
@@ -37,7 +36,6 @@ body {
     color: #dbe3ff;
 }
 
-/* Atalhos */
 .atalhos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -104,3 +102,5 @@ body {
     .atalho { transition: none; }
     .atalho:hover { transform: none; }
 }
+
+.atalho.roxo .icone { background: #6a3fb5; }
