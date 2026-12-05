@@ -443,14 +443,21 @@ public class FrontController extends HttpServlet {
         int veiculoId = Integer.parseInt( req.getParameter("veiculo_id") );
         int vagaId = Integer.parseInt( req.getParameter("vaga_id") );
         int usuarioId = Integer.parseInt( req.getParameter("usuario_id") );
-        String dataEntrada = req.getParameter("data_entrada"); 
         
-        String dataSaida = req.getParameter("data_saida");
-        if( dataSaida.isBlank() ) {
-            dataSaida = null;
+        String dataEntrada = req.getParameter("data_entrada"); 
+        if (dataEntrada != null && !dataEntrada.isBlank()) {
+            dataEntrada = dataEntrada.replace('T', ' ');
         }
         
-        double valor = Double.parseDouble( req.getParameter("valor") );
+        String dataSaida = req.getParameter("data_saida");
+        if (dataSaida == null || dataSaida.isBlank()) {
+            dataSaida = null;
+        } else {
+            dataSaida = dataSaida.replace('T', ' ');
+        }
+        
+        String valorParam = req.getParameter("valor");
+        Double valor = (valorParam == null || valorParam.isBlank()) ? null : Double.parseDouble(valorParam.replace(',', '.'));
         
         Movimentacao mv = new Movimentacao(id); // bean
         mv.setVeiculoId(veiculoId);

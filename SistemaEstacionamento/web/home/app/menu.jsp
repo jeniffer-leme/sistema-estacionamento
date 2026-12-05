@@ -25,7 +25,7 @@
                 <p>Escolha uma opção para começar.</p>
             </div>
 
-            <% if( ehAdministrador || ehAtendimento ) { %>
+            <% if( ehAdministrador || ehAtendimento || ehOperacao ) { %>
                 <div class="atalhos">
 
                     <% if( ehAdministrador ) { %>
@@ -64,6 +64,14 @@
                             <span class="desc">Placas e donos</span>
                         </a>
 
+                    <% } %>
+                    
+                    <% if( ehOperacao ) { %>
+                        <a class="atalho rosa" href="<%= menuCtx %>/home/app/operacao/movimentacao.jsp">
+                            <span class="icone">M</span>
+                            <strong>Movimentações</strong>
+                            <span class="desc">Entradas e saídas de veículos</span>
+                        </a>
                     <% } %>
 
                 </div>

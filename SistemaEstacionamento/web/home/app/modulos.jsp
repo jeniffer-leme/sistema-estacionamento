@@ -16,6 +16,7 @@
 
     boolean ehAdministrador = ( tipoUsuarioSessao != null ) && "S".equals( tipoUsuarioSessao.getModuloAdministrativo() );
     boolean ehAtendimento   = ( tipoUsuarioSessao != null ) && "S".equals( tipoUsuarioSessao.getModuloAtendimento() );
+    boolean ehOperacao = ( tipoUsuarioSessao != null ) && "S".equals( tipoUsuarioSessao.getModuloOperacao() );
 
     String menuCtx = request.getContextPath();
     String uri = request.getRequestURI();
@@ -51,6 +52,11 @@
             <a class="menu-link <%= uri.contains("/veiculo") ? "ativo" : "" %>" 
                href="<%= menuCtx %>/home/app/atendimento/veiculo.jsp">Veículos</a>
         <% } %> 
+        
+        <% if( ehOperacao ) { %>
+            <a class="menu-link <%= uri.contains("/movimentacao") ? "ativo" : "" %>"
+               href="<%= menuCtx %>/home/app/operacao/movimentacao.jsp">Movimentações</a>
+        <% } %>
 
         <span class="menu-espaco"></span>
 
