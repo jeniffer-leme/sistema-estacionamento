@@ -181,6 +181,26 @@ input:focus {
     color: #8a90a0;
 }
 
+.login-topo.erro {
+    background: #b3261e;
+}
+
+a.btn-secundario {
+    display: block;
+    margin-top: 10px;
+    padding: 13px;
+    background: #eef0f5;
+    border-radius: 10px;
+    color: #444;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+a.btn-secundario:hover {
+    background: #e0e3eb;
+}
 .erro-texto {
     text-align: center;
     font-size: 15px;
