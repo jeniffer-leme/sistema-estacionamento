@@ -16,23 +16,26 @@ public class TipoUsuarioDAO extends DataAccessObject <TipoUsuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "INSERT INTO tipo_usuario (nome, modulo_administrativo, modulo_atendimento, modulo_operacao) values (?, ?, ?, ?)";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString(1, t.getNome());
-        preparedStatement.setString(2, t.getModuloAdministrativo());
-        preparedStatement.setString(3, t.getModuloAtendimento());
-        preparedStatement.setString(4, t.getModuloOperacao());
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "INSERT INTO tipo_usuario (nome, modulo_administrativo, modulo_atendimento, modulo_operacao) values (?, ?, ?, ?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString(1, t.getNome());
+            preparedStatement.setString(2, t.getModuloAdministrativo());
+            preparedStatement.setString(3, t.getModuloAtendimento());
+            preparedStatement.setString(4, t.getModuloOperacao());
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -41,24 +44,27 @@ public class TipoUsuarioDAO extends DataAccessObject <TipoUsuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "UPDATE tipo_usuario SET nome = ?, modulo_administrativo = ?, modulo_atendimento = ?, modulo_operacao = ? WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString(1, t.getNome());
-        preparedStatement.setString(2, t.getModuloAdministrativo());
-        preparedStatement.setString(3, t.getModuloAtendimento());
-        preparedStatement.setString(4, t.getModuloOperacao());
-        preparedStatement.setInt(5, t.getId()); 
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "UPDATE tipo_usuario SET nome = ?, modulo_administrativo = ?, modulo_atendimento = ?, modulo_operacao = ? WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString(1, t.getNome());
+            preparedStatement.setString(2, t.getModuloAdministrativo());
+            preparedStatement.setString(3, t.getModuloAtendimento());
+            preparedStatement.setString(4, t.getModuloOperacao());
+            preparedStatement.setInt(5, t.getId()); 
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -67,20 +73,23 @@ public class TipoUsuarioDAO extends DataAccessObject <TipoUsuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "DELETE FROM tipo_usuario WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt(1, t.getId());
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "DELETE FROM tipo_usuario WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setInt(1, t.getId());
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -93,32 +102,32 @@ public class TipoUsuarioDAO extends DataAccessObject <TipoUsuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        PreparedStatement preparedStatement = connection.prepareStatement(dql);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(dql)) {
         
-        preparedStatement.setInt(1, (int) values[0]);
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+            preparedStatement.setInt(1, (int) values[0]);
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    resultado = new TipoUsuario( (int) resultSet.getObject(1) );
+
+                    resultado.setNome( (String) resultSet.getObject(2) );
+                    resultado.setModuloAdministrativo( (String) resultSet.getObject(3) );
+                    resultado.setModuloAtendimento( (String) resultSet.getObject(4) );
+                    resultado.setModuloOperacao( (String) resultSet.getObject(5) );
+
+                }
+
+            }
+
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        ResultSet resultSet = preparedStatement.executeQuery();
-        
-        boolean status = resultSet.next();
-        
-        if( status == true ) {
-            
-            resultado = new TipoUsuario( (int) resultSet.getObject(1) );
-            
-            resultado.setNome( (String) resultSet.getObject(2) );
-            resultado.setModuloAdministrativo( (String) resultSet.getObject(3) );
-            resultado.setModuloAtendimento( (String) resultSet.getObject(4) );
-            resultado.setModuloOperacao( (String) resultSet.getObject(5) );
-            
-        }
-        
-        resultSet.close();
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
         
@@ -133,26 +142,25 @@ public class TipoUsuarioDAO extends DataAccessObject <TipoUsuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        Statement statement = connection.createStatement();
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(dql)) {
+        
+            while( resultSet.next() ) {
 
-        ResultSet resultSet = statement.executeQuery(dql);
+                TipoUsuario tipoUsuario = new TipoUsuario( (int) resultSet.getObject(1) );
+
+                tipoUsuario.setNome( (String) resultSet.getObject(2) );
+                tipoUsuario.setModuloAdministrativo( (String) resultSet.getObject(3) );
+                tipoUsuario.setModuloAtendimento( (String) resultSet.getObject(4) );
+                tipoUsuario.setModuloOperacao( (String) resultSet.getObject(5) );
+
+                resultado.add(tipoUsuario);
+
+            }
         
-        while( resultSet.next() ) {
-            
-            TipoUsuario tipoUsuario = new TipoUsuario( (int) resultSet.getObject(1) );
-            
-            tipoUsuario.setNome( (String) resultSet.getObject(2) );
-            tipoUsuario.setModuloAdministrativo( (String) resultSet.getObject(3) );
-            tipoUsuario.setModuloAtendimento( (String) resultSet.getObject(4) );
-            tipoUsuario.setModuloOperacao( (String) resultSet.getObject(5) );
-            
-            resultado.add(tipoUsuario);
-            
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        resultSet.close();
-        statement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
         
