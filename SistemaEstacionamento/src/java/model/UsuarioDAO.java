@@ -13,69 +13,80 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
 
     @Override
     public void insert(Usuario t) throws Exception {
+        
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "INSERT INTO usuario (nome, email, senha, id_tipo_usuario) values (?, ?, ?, ?)";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString(1, t.getNome());
-        preparedStatement.setString(2, t.getEmail());
-        preparedStatement.setString(3, t.getSenha());
-        preparedStatement.setInt(4, t.getTipoUsuarioId()); // Corrigido para Int e id_tipo_usuario
-        
-        if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "INSERT INTO usuario (nome, email, senha, id_tipo_usuario) values (?, ?, ?, ?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString(1, t.getNome());
+            preparedStatement.setString(2, t.getEmail());
+            preparedStatement.setString(3, t.getSenha());
+            preparedStatement.setInt(4, t.getTipoUsuarioId()); // Corrigido para Int e id_tipo_usuario
+
+            if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
     }
 
     @Override
     public void update(Usuario t) throws Exception {
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "UPDATE usuario SET nome = ?, email = ?, senha = ?, id_tipo_usuario = ? WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString(1, t.getNome());
-        preparedStatement.setString(2, t.getEmail());
-        preparedStatement.setString(3, t.getSenha());
-        preparedStatement.setInt(4, t.getTipoUsuarioId()); // Corrigido para Int
-        preparedStatement.setInt(5, t.getId());
-        
-        if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "UPDATE usuario SET nome = ?, email = ?, senha = ?, id_tipo_usuario = ? WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString(1, t.getNome());
+            preparedStatement.setString(2, t.getEmail());
+            preparedStatement.setString(3, t.getSenha());
+            preparedStatement.setInt(4, t.getTipoUsuarioId()); // Corrigido para Int
+            preparedStatement.setInt(5, t.getId());
+
+            if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
     }
 
     @Override
     public void delete(Usuario t) throws Exception {
+        
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "DELETE FROM usuario WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt(1, t.getId());
-        
-        if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "DELETE FROM usuario WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setInt(1, t.getId());
+
+            if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
     }
 
     @Override
@@ -86,31 +97,31 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        PreparedStatement preparedStatement = connection.prepareStatement(dql);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(dql)) {
         
-        preparedStatement.setInt(1, (int) values[0]);
+            preparedStatement.setInt(1, (int) values[0]);
+
+            if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                System.out.println(preparedStatement);
+            }
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                if (resultSet.next()) {
+                resultado = new Usuario((int) resultSet.getObject(1));
+
+                resultado.setNome((String) resultSet.getObject(2));
+                resultado.setEmail((String) resultSet.getObject(3));
+                resultado.setSenhaHash((String) resultSet.getObject(4));
+
+                resultado.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
+                }
         
-        if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
-            System.out.println(preparedStatement);
+            }
+
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        ResultSet resultSet = preparedStatement.executeQuery();
-        
-        boolean status = resultSet.next();
-        
-        if (status == true) {
-            resultado = new Usuario((int) resultSet.getObject(1));
-            
-            resultado.setNome((String) resultSet.getObject(2));
-            resultado.setEmail((String) resultSet.getObject(3));
-            resultado.setSenhaHash((String) resultSet.getObject(4));
-            
-            resultado.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
-        }
-        
-        resultSet.close();
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
     }
@@ -123,24 +134,24 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        Statement statement = connection.createStatement();
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(dql)) {
+        
+            while (resultSet.next()) {
 
-        ResultSet resultSet = statement.executeQuery(dql);
+                Usuario usuario = new Usuario((int) resultSet.getObject(1));
+
+                usuario.setNome((String) resultSet.getObject(2));
+                usuario.setEmail((String) resultSet.getObject(3));
+                usuario.setSenhaHash((String) resultSet.getObject(4));
+                usuario.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
+
+                resultado.add(usuario);
+            }
         
-        while (resultSet.next()) {
-            Usuario usuario = new Usuario((int) resultSet.getObject(1));
-            
-            usuario.setNome((String) resultSet.getObject(2));
-            usuario.setEmail((String) resultSet.getObject(3));
-            usuario.setSenhaHash((String) resultSet.getObject(4));
-            usuario.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
-            
-            resultado.add(usuario);
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        resultSet.close();
-        statement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
     }
