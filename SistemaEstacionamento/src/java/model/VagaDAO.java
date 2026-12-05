@@ -39,6 +39,7 @@ public class VagaDAO extends DataAccessObject <Vaga> {
 
     @Override
     public void update(Vaga t) throws Exception {
+        
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
          try {
