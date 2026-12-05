@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import framework.config.AppConfig;
 import framework.dao.DataAccessObject;
 import framework.dao.DataBaseConnections;
+import java.sql.Timestamp;
 import java.sql.Statement;
 
 public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
@@ -57,7 +58,7 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         preparedStatement.setString( 4, t.getDataEntrada());
         preparedStatement.setString( 5, t.getDataSaida());
         
-        preparedStatement.setDouble(6, t.getValor());
+        preparedStatement.setObject(6, t.getValor());
         
         preparedStatement.setInt(7, t.getId());
         
@@ -123,15 +124,17 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             resultado.setVagaId((int) resultSet.getObject(3) );
             resultado.setUsuarioId((int) resultSet.getObject(4) );
             
-            resultado.setDataEntrada((String) resultSet.getObject(5) );
-            
-            if( resultSet.getObject(6) != null ) { // date para string
-                resultado.setDataSaida(resultSet.getObject(6).toString() ); // 'nascimento date' na tabela (tratar da mesma forma para outros campos não 'varchar', como 'hour'
+            if (resultSet.getObject(5) != null) {
+                resultado.setDataEntrada(resultSet.getObject(5).toString());
             }
             
-            if( resultSet.getObject(7) != null ) {
-                float aux = (float) resultSet.getObject(7);
-                resultado.setValor( aux );
+            if( resultSet.getObject(6) != null ) { 
+                resultado.setDataSaida(resultSet.getObject(6).toString() ); 
+            }
+            
+            double val = resultSet.getDouble(7);
+            if (!resultSet.wasNull()) {
+                resultado.setValor(val);
             }
             
         }
@@ -165,14 +168,16 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             movimentacao.setVagaId((int) resultSet.getObject(3) );
             movimentacao.setUsuarioId((int) resultSet.getObject(4) );
             
-            movimentacao.setDataEntrada((String) resultSet.getObject( 5 ) );
-            if( resultSet.getObject(6) != null ) {
-                movimentacao.setDataSaida(resultSet.getObject(6).toString() ); 
-            }
             
-            if( resultSet.getObject(7) != null ) {
-                float aux = (float) resultSet.getObject(7);
-                movimentacao.setValor( aux );
+            Timestamp dataEntrada = resultSet.getTimestamp("data_entrada");
+            movimentacao.setDataEntrada(dataEntrada != null ? dataEntrada.toLocalDateTime().toString() : null);
+
+            Timestamp tsSaida = resultSet.getTimestamp("data_saida");
+            movimentacao.setDataSaida(tsSaida != null ? tsSaida.toLocalDateTime().toString() : null);
+            
+            double val = resultSet.getDouble(7);
+            if (!resultSet.wasNull()) {
+                movimentacao.setValor(val);
             }
             
             
