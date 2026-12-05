@@ -17,28 +17,31 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "INSERT INTO movimentacao (veiculo_id, vaga_id, usuario_id, data_entrada, data_saida, valor) values (?, ?, ?, ?, ?, ?)";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt(1, t.getVeiculoId());
-        preparedStatement.setInt( 2, t.getVagaId());
-        preparedStatement.setInt( 3, t.getUsuarioId());
-        
-        preparedStatement.setString( 4, t.getDataEntrada());
-        preparedStatement.setString( 5, t.getDataSaida());
-        
-        preparedStatement.setDouble(6, t.getValor());
-        
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "INSERT INTO movimentacao (veiculo_id, vaga_id, usuario_id, data_entrada, data_saida, valor) values (?, ?, ?, ?, ?, ?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setInt(1, t.getVeiculoId());
+            preparedStatement.setInt( 2, t.getVagaId());
+            preparedStatement.setInt( 3, t.getUsuarioId());
+
+            preparedStatement.setString( 4, t.getDataEntrada());
+            preparedStatement.setString( 5, t.getDataSaida());
+
+            preparedStatement.setDouble(6, t.getValor());
+
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -47,29 +50,32 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "UPDATE movimentacao SET veiculo_id = ?, vaga_id = ?, usuario_id = ?, data_entrada = ?, data_saida = ?, valor = ? WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt(1, t.getVeiculoId());
-        preparedStatement.setInt( 2, t.getVagaId());
-        preparedStatement.setInt( 3, t.getUsuarioId());
-        
-        preparedStatement.setString( 4, t.getDataEntrada());
-        preparedStatement.setString( 5, t.getDataSaida());
-        
-        preparedStatement.setObject(6, t.getValor());
-        
-        preparedStatement.setInt(7, t.getId());
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "UPDATE movimentacao SET veiculo_id = ?, vaga_id = ?, usuario_id = ?, data_entrada = ?, data_saida = ?, valor = ? WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setInt(1, t.getVeiculoId());
+            preparedStatement.setInt( 2, t.getVagaId());
+            preparedStatement.setInt( 3, t.getUsuarioId());
+
+            preparedStatement.setString( 4, t.getDataEntrada());
+            preparedStatement.setString( 5, t.getDataSaida());
+
+            preparedStatement.setObject(6, t.getValor());
+
+            preparedStatement.setInt(7, t.getId());
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -78,20 +84,22 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "DELETE FROM movimentacao WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt( 1, t.getId() );
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "DELETE FROM movimentacao WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+                preparedStatement.setInt( 1, t.getId() );
+
+                if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                    System.out.println(preparedStatement);
+                }
+
+                preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -104,44 +112,42 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        PreparedStatement preparedStatement = connection.prepareStatement(dql);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(dql)) {
+            preparedStatement.setInt( 1,  (int) values[0] );
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
         
-        preparedStatement.setInt( 1,  (int) values[0] );
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    resultado = new Movimentacao( (int) resultSet.getObject(1) );
+
+                    resultado.setVeiculoId((int) resultSet.getObject(2) );
+                    resultado.setVagaId((int) resultSet.getObject(3) );
+                    resultado.setUsuarioId((int) resultSet.getObject(4) );
+
+                    if (resultSet.getObject(5) != null) {
+                        resultado.setDataEntrada(resultSet.getObject(5).toString());
+                    }
+
+                    if( resultSet.getObject(6) != null ) { 
+                        resultado.setDataSaida(resultSet.getObject(6).toString() ); 
+                    }
+
+                    double val = resultSet.getDouble(7);
+                    if (!resultSet.wasNull()) {
+                        resultado.setValor(val);
+                    }
+
+                }
+            }
+
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        ResultSet resultSet = preparedStatement.executeQuery();
-        
-        boolean status = resultSet.next();
-        
-        if( status == true ) {
-            
-            resultado = new Movimentacao( (int) resultSet.getObject(1) );
-            
-            resultado.setVeiculoId((int) resultSet.getObject(2) );
-            resultado.setVagaId((int) resultSet.getObject(3) );
-            resultado.setUsuarioId((int) resultSet.getObject(4) );
-            
-            if (resultSet.getObject(5) != null) {
-                resultado.setDataEntrada(resultSet.getObject(5).toString());
-            }
-            
-            if( resultSet.getObject(6) != null ) { 
-                resultado.setDataSaida(resultSet.getObject(6).toString() ); 
-            }
-            
-            double val = resultSet.getDouble(7);
-            if (!resultSet.wasNull()) {
-                resultado.setValor(val);
-            }
-            
-        }
-        
-        resultSet.close();
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
         
@@ -156,9 +162,8 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        Statement statement = connection.createStatement();
-
-        ResultSet resultSet = statement.executeQuery(dql);
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(dql)) {
         
         while( resultSet.next() ) {
             
@@ -183,14 +188,14 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             
             resultado.add(movimentacao);
             
-        }
+            }
         
-        resultSet.close();
-        statement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
+        }
         
         return resultado;
         
     }
-
+    
 }

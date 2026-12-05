@@ -13,6 +13,7 @@ public class VagaDAO extends DataAccessObject <Vaga> {
 
     @Override
     public void insert(Vaga t) throws Exception {
+        
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
          try {
@@ -125,6 +126,7 @@ public class VagaDAO extends DataAccessObject <Vaga> {
     }
 
     @Override
+    
     public ArrayList<Vaga> getAll() throws Exception {
 
         ArrayList<Vaga> resultado = new ArrayList<>();
