@@ -63,20 +63,21 @@ public class VagaDAO extends DataAccessObject <Vaga> {
     public void delete(Vaga t) throws Exception {
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "DELETE FROM vaga WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt( 1, t.getId() );
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "DELETE FROM vaga WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+                preparedStatement.setInt(1, t.getId());
+
+                if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                    System.out.println(preparedStatement);
+                }
+
+                preparedStatement.execute();
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
     }
 
     @Override

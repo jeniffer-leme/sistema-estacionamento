@@ -2,6 +2,7 @@ package controller;
 
 import framework.log.ExceptionLogTrack;
 import java.io.IOException;
+import java.sql.SQLException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
@@ -54,6 +55,14 @@ public class FrontController extends HttpServlet {
 
             }
             
+        } catch (SQLException e) {
+            // erro do banco: registro em uso, Id repetido, Id que não existe...
+            ExceptionLogTrack.getInstance().addLog(e);
+            doError(req, resp, "Não foi possível concluir", Erros.traduzir(e));
+            
+        } catch (NumberFormatException e) {
+            doError(req, resp, "Id inválido", "O Id informado não é um número válido.");
+            
         } catch(Exception ex) {
             ExceptionLogTrack.getInstance().addLog(ex);
             throw new ServletException( ex );
@@ -90,6 +99,14 @@ public class FrontController extends HttpServlet {
 
             }
             
+        } catch (SQLException e) {
+            // erro do banco: registro em uso, Id repetido, Id que não existe...
+            ExceptionLogTrack.getInstance().addLog(e);
+            doError(req, resp, "Não foi possível concluir", Erros.traduzir(e));
+            
+        } catch (NumberFormatException e) {
+            doError(req, resp, "Dado inválido", "Um dos campos numéricos foi preenchido de forma inválida.");
+
         } catch(Exception ex) {
             ExceptionLogTrack.getInstance().addLog(ex);
             throw new ServletException( ex );
@@ -103,6 +120,18 @@ public class FrontController extends HttpServlet {
         
     }
     
+    // Mostra a tela de erro com um título e uma mensagem
+    private void doError(HttpServletRequest req, HttpServletResponse resp, String titulo, String msg) throws ServletException, IOException {
+
+        req.setAttribute("titulo", titulo);
+        req.setAttribute("msg", msg);
+        req.getRequestDispatcher("/home/erro.jsp").forward(req, resp);
+    }
+    
+    // Texto vazio vira null (para colunas que aceitam NULL)
+    private String vazioParaNulo(String s) {
+        return ( s == null || s.isBlank() ) ? null : s.trim();
+    }
     
     
     //VER QUAIS VÃO SER REMOVIDOS NO LOGOUT
@@ -116,7 +145,6 @@ public class FrontController extends HttpServlet {
         }
                 
         req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
-        
         
     }
     
@@ -137,8 +165,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/adm/tipousuario.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/tipousuario.jsp");
         
     }
     
@@ -150,6 +177,16 @@ public class FrontController extends HttpServlet {
             
             int id = Integer.parseInt( req.getParameter("id") );
             
+            // Não deixa o usuário logado excluir a si mesmo
+            HttpSession sessao = req.getSession(false);
+            if( ( sessao != null ) && ( sessao.getAttribute("usuario_sessao") != null ) ) {
+                Usuario logado = (Usuario) sessao.getAttribute("usuario_sessao");
+                if( logado.getId() == id ) {
+                    doError(req, resp, "Não é possível excluir", "Você não pode excluir o próprio usuário enquanto está logado.");
+                    return;
+                }
+            }
+            
             Usuario us = new Usuario(id); // bean
             
             UsuarioDAO dao = new UsuarioDAO(); // dao
@@ -158,8 +195,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/adm/usuario.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/usuario.jsp");
         
     }
     
@@ -179,8 +215,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/adm/vaga.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/vaga.jsp");
         
     }
     
@@ -201,8 +236,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/atendimento/cliente.jsp");
         
     }
     
@@ -222,8 +256,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/atendimento/veiculo.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/atendimento/veiculo.jsp");
         
     }
     
@@ -244,8 +277,7 @@ public class FrontController extends HttpServlet {
             
         }
         
-        req.getRequestDispatcher("/home/app/operacao/movimentacao.jsp").forward(req, resp);
-        
+        resp.sendRedirect(req.getContextPath() + "/home/app/operacao/movimentacao.jsp");
         
     }
     
@@ -284,7 +316,7 @@ public class FrontController extends HttpServlet {
             req.getRequestDispatcher("/home/app/menu.jsp").forward(req, resp);            
             
         } else {
-            req.setAttribute("msg", "id e/ou senha incorreto(s)!");
+            req.setAttribute("msg", "ID e/ou senha incorretos.");
             req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
         }
         
@@ -314,7 +346,7 @@ public class FrontController extends HttpServlet {
         
         if( action.equals("update") ) dao.update( usTp );
         
-        req.getRequestDispatcher("/home/app/adm/tipousuario.jsp").forward(req, resp);
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/tipousuario.jsp");
         
     }
     
@@ -346,7 +378,7 @@ public class FrontController extends HttpServlet {
         
         if( action.equals("update") ) dao.update( us );
         
-        req.getRequestDispatcher("/home/app/adm/usuario.jsp").forward(req, resp);
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/usuario.jsp");
         
     }
     
@@ -354,27 +386,28 @@ public class FrontController extends HttpServlet {
         
         String action = req.getParameter("action"); // new || update
         
-        int id = Integer.parseInt( req.getParameter("id") );
-        String numero = req.getParameter("numero"); // sem o tratamento do vazio como null
+        int id = Integer.parseInt(req.getParameter("id"));
+        String numero = req.getParameter("numero");
         String setor = req.getParameter("setor");
         String tipo = req.getParameter("tipo");
         String status = req.getParameter("status");
-        
-        Vaga vg = new Vaga(id); // bean
+
+        Vaga vg = new Vaga(id);
         vg.setNumero(numero);
         vg.setSetor(setor);
         vg.setTipo(tipo);
         vg.setStatus(status);
-        
-        
-        VagaDAO dao = new VagaDAO(); // dao
-        
-        if( action.equals("new") ) dao.insert( vg );
-        
-        if( action.equals("update") ) dao.update( vg );
-        
-        req.getRequestDispatcher("/home/app/adm/vaga.jsp").forward(req, resp);
-        
+
+        VagaDAO dao = new VagaDAO();
+
+        if ("new".equals(action)) {
+            dao.insert(vg);
+        } else if ("update".equals(action)) {
+            dao.update(vg);
+        }
+
+        resp.sendRedirect(req.getContextPath() + "/home/app/adm/vaga.jsp");
+
     }
     
     // Atendimento
@@ -383,10 +416,10 @@ public class FrontController extends HttpServlet {
         String action = req.getParameter("action"); // new || update
         
         int id = Integer.parseInt( req.getParameter("id") );
-        String nome = req.getParameter("nome"); // sem o tratamento do vazio como null
+        String nome = req.getParameter("nome");
         String cpf = req.getParameter("cpf");
         String telefone = req.getParameter("telefone");
-        String email = req.getParameter("email");
+        String email = vazioParaNulo( req.getParameter("email") ); // email é opcional
         
         Cliente ct = new Cliente(id); // bean
         ct.setNome(nome);
@@ -401,7 +434,7 @@ public class FrontController extends HttpServlet {
         
         if( action.equals("update") ) dao.update( ct );
         
-        req.getRequestDispatcher("/home/app/atendimento/cliente.jsp").forward(req, resp);
+        resp.sendRedirect(req.getContextPath() + "/home/app/atendimento/cliente.jsp");
         
     }
     
@@ -410,7 +443,7 @@ public class FrontController extends HttpServlet {
         String action = req.getParameter("action"); // new || update
         
         int id = Integer.parseInt( req.getParameter("id") );
-        String placa = req.getParameter("placa"); // sem o tratamento do vazio como null
+        String placa = req.getParameter("placa");
         String modelo = req.getParameter("modelo");
         String cor = req.getParameter("cor");
         String tipo = req.getParameter("tipo");
@@ -430,7 +463,7 @@ public class FrontController extends HttpServlet {
         
         if( action.equals("update") ) dao.update( ve );
         
-        req.getRequestDispatcher("/home/app/atendimento/veiculo.jsp").forward(req, resp);
+        resp.sendRedirect(req.getContextPath() + "/home/app/atendimento/veiculo.jsp");
         
     }
     
@@ -474,7 +507,7 @@ public class FrontController extends HttpServlet {
         
         if( action.equals("update") ) dao.update( mv );
         
-        req.getRequestDispatcher("/home/app/operacao/movimentacao.jsp").forward(req, resp);
+        resp.sendRedirect(req.getContextPath() + "/home/app/operacao/movimentacao.jsp");
         
     }
     
