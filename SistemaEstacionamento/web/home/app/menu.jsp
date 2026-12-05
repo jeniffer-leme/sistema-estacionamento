@@ -57,6 +57,12 @@
                             <strong>Clientes</strong>
                             <span class="desc">Cadastro e contato</span>
                         </a>
+                            
+                        <a class="atalho laranja" href="<%= menuCtx %>/home/app/atendimento/veiculo.jsp">
+                            <span class="icone">V</span>
+                            <strong>Veículos</strong>
+                            <span class="desc">Placas e donos</span>
+                        </a>
 
                     <% } %>
 

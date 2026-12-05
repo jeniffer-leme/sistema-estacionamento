@@ -103,4 +103,10 @@ body {
     .atalho:hover { transform: none; }
 }
 
-.atalho.roxo .icone { background: #6a3fb5; }
+.atalho.roxo .icone { 
+    background: #6a3fb5; 
+}
+
+.atalho.laranja .icone { 
+    background: #c2570c; 
+}

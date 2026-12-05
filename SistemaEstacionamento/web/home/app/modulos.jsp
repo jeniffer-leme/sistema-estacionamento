@@ -45,8 +45,11 @@
         <% } %>
         
         <% if( ehAtendimento ) { %>
-            <a class="menu-link <%= uri.contains("/cliente") ? "ativo" : "" %>"
+            <a class="menu-link <%= uri.contains("/cliente") ? "ativo" : "" %>" 
                href="<%= menuCtx %>/home/app/atendimento/cliente.jsp">Clientes</a>
+               
+            <a class="menu-link <%= uri.contains("/veiculo") ? "ativo" : "" %>" 
+               href="<%= menuCtx %>/home/app/atendimento/veiculo.jsp">Veículos</a>
         <% } %> 
 
         <span class="menu-espaco"></span>
