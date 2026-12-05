@@ -10,6 +10,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.Cliente;
 import model.ClienteDAO;
+import model.Movimentacao;
+import model.MovimentacaoDAO;
 import model.TipoUsuario;
 import model.TipoUsuarioDAO;
 import model.Usuario;
@@ -43,6 +45,8 @@ public class FrontController extends HttpServlet {
                 case "cliente": doGetCliente(req, resp); break;
                 
                 case "veiculo": doGetVeiculo(req, resp); break;
+                
+                case "movimentacao": doGetMovimentacao(req, resp); break;
 
                 case null:
                 default:
@@ -77,6 +81,8 @@ public class FrontController extends HttpServlet {
                 case "cliente": doPostCliente(req, resp); break;
                 
                 case "veiculo": doPostVeiculo(req, resp); break;
+                
+                case "movimentacao": doPostMovimentacao(req, resp); break;
 
                 case null:
                 default:
@@ -96,6 +102,7 @@ public class FrontController extends HttpServlet {
         req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
         
     }
+    
     
     
     //VER QUAIS VÃO SER REMOVIDOS NO LOGOUT
@@ -219,6 +226,29 @@ public class FrontController extends HttpServlet {
         
         
     }
+    
+    // Operação
+    private void doGetMovimentacao(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action");
+        
+        if( ( action != null ) && ( action.equals("delete") ) ) {
+            
+            int id = Integer.parseInt( req.getParameter("id") );
+            
+            Movimentacao mv = new Movimentacao(id); // bean
+            
+            MovimentacaoDAO dao = new MovimentacaoDAO(); // dao
+            
+            dao.delete(mv);
+            
+        }
+        
+        req.getRequestDispatcher("/home/app/operacao/movimentacao.jsp").forward(req, resp);
+        
+        
+    }
+    
     
     
     private void doPostLogin(HttpServletRequest req, HttpServletResponse resp) throws Exception {
@@ -401,6 +431,43 @@ public class FrontController extends HttpServlet {
         if( action.equals("update") ) dao.update( ve );
         
         req.getRequestDispatcher("/home/app/atendimento/veiculo.jsp").forward(req, resp);
+        
+    }
+    
+    // Operação
+    private void doPostMovimentacao(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+        
+        String action = req.getParameter("action"); // new || update
+        
+        int id = Integer.parseInt( req.getParameter("id") );
+        int veiculoId = Integer.parseInt( req.getParameter("veiculo_id") );
+        int vagaId = Integer.parseInt( req.getParameter("vaga_id") );
+        int usuarioId = Integer.parseInt( req.getParameter("usuario_id") );
+        String dataEntrada = req.getParameter("data_entrada"); 
+        
+        String dataSaida = req.getParameter("data_saida");
+        if( dataSaida.isBlank() ) {
+            dataSaida = null;
+        }
+        
+        double valor = Double.parseDouble( req.getParameter("valor") );
+        
+        Movimentacao mv = new Movimentacao(id); // bean
+        mv.setVeiculoId(veiculoId);
+        mv.setVagaId(vagaId);
+        mv.setUsuarioId(usuarioId);
+        mv.setDataEntrada(dataEntrada);
+        mv.setDataSaida(dataSaida);
+        mv.setValor(valor);
+
+        
+        MovimentacaoDAO dao = new MovimentacaoDAO(); // dao
+        
+        if( action.equals("new") ) dao.insert( mv );
+        
+        if( action.equals("update") ) dao.update( mv );
+        
+        req.getRequestDispatcher("/home/app/operacao/movimentacao.jsp").forward(req, resp);
         
     }
     
