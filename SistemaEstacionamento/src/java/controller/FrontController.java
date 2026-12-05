@@ -100,7 +100,6 @@ public class FrontController extends HttpServlet {
             }
             
         } catch (SQLException e) {
-            // erro do banco: registro em uso, Id repetido, Id que não existe...
             ExceptionLogTrack.getInstance().addLog(e);
             doError(req, resp, "Não foi possível concluir", Erros.traduzir(e));
             
@@ -120,7 +119,6 @@ public class FrontController extends HttpServlet {
         
     }
     
-    // Mostra a tela de erro com um título e uma mensagem
     private void doError(HttpServletRequest req, HttpServletResponse resp, String titulo, String msg) throws ServletException, IOException {
 
         req.setAttribute("titulo", titulo);
