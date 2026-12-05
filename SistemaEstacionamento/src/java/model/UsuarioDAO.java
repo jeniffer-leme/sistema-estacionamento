@@ -104,6 +104,7 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
             resultado.setNome((String) resultSet.getObject(2));
             resultado.setEmail((String) resultSet.getObject(3));
             resultado.setSenhaHash((String) resultSet.getObject(4));
+            
             resultado.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
         }
         

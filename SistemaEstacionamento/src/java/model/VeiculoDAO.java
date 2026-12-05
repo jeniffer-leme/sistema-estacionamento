@@ -24,7 +24,6 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         preparedStatement.setString( 2, t.getModelo());
         preparedStatement.setString( 3, t.getCor());
         preparedStatement.setString( 4, t.getTipo());
-        
         preparedStatement.setInt(5, t.getClienteId());
         
         if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
@@ -119,7 +118,7 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
             resultado.setCor((String) resultSet.getObject(4) );
             resultado.setTipo((String) resultSet.getObject(5) );
             
-            resultado.setClienteId((int) resultSet.getObject(6) );
+            resultado.setClienteId((int) resultSet.getObject(6));
         }
         
         resultSet.close();
@@ -152,7 +151,7 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
             veiculo.setCor((String) resultSet.getObject(4) );
             veiculo.setTipo((String) resultSet.getObject(5) );
             
-            veiculo.setClienteId((int) resultSet.getObject(6) );
+            veiculo.setClienteId((int) resultSet.getObject(6));
             
             resultado.add(veiculo);
         }
