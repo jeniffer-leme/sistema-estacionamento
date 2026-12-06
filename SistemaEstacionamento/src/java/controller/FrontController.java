@@ -131,6 +131,13 @@ public class FrontController extends HttpServlet {
         return ( s == null || s.isBlank() ) ? null : s.trim();
     }
     
+    // Confere se o email está no formato nome@dominio.com
+    private boolean emailValido(String email) {
+        return email != null
+                && email.matches("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$");
+    }
+    
+    
     
     //VER QUAIS VÃO SER REMOVIDOS NO LOGOUT
     private void doGetLogout(HttpServletRequest req, HttpServletResponse resp) throws Exception {
@@ -354,7 +361,13 @@ public class FrontController extends HttpServlet {
         
         int id = Integer.parseInt( req.getParameter("id") );
         String nome = req.getParameter("nome"); // sem o tratamento do vazio como null
-        String email = req.getParameter("email");
+        
+        String email = req.getParameter("email").trim();
+        if (!emailValido(email)) {
+            doError(req, resp, "Email inválido", "Digite um email no formato nome@exemplo.com.");
+            return;
+        }
+        
         String senha = req.getParameter("senha");
         int tipoUsuarioId = Integer.parseInt( req.getParameter("tipo_usuario_id") );
         
@@ -415,16 +428,22 @@ public class FrontController extends HttpServlet {
         
         int id = Integer.parseInt( req.getParameter("id") );
         String nome = req.getParameter("nome");
-        String cpf = req.getParameter("cpf").replaceAll("\\D", "");
-        String telefone = req.getParameter("telefone").replaceAll("\\D", "");
-        String email = vazioParaNulo( req.getParameter("email") ); // email é opcional
         
+        String cpf = req.getParameter("cpf").replaceAll("\\D", "");
         if (cpf.length() != 11) {
             doError(req, resp, "CPF inválido", "O CPF precisa ter 11 números.");
             return;
         }
+        
+        String telefone = req.getParameter("telefone").replaceAll("\\D", "");
         if (telefone.length() < 10 || telefone.length() > 11) {
             doError(req, resp, "Telefone inválido", "O telefone precisa ter o DDD e 8 ou 9 números.");
+            return;
+        }
+        
+        String email = vazioParaNulo( req.getParameter("email") ); // email é opcional
+        if (email != null && !emailValido(email)) {
+            doError(req, resp, "Email inválido", "Digite um email no formato nome@exemplo.com.");
             return;
         }
         

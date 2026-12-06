@@ -58,7 +58,7 @@
                         
                         <div class="input-group">
                             <label for="email">Email</label>
-                            <input type="text" id="email" name="email" placeholder="nome@exemplo.com" value="<%= editando ? esc(us.getEmail()) : "" %>">
+                            <input type="text" id="email" name="email" inputmode="email" placeholder="nome@exemplo.com" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Digite um email válido, como nome@exemplo.com" value="<%= editando ? esc(us.getEmail()) : "" %>">
                         </div>
 
                         
