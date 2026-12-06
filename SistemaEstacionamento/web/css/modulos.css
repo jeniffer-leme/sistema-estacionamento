@@ -8,18 +8,22 @@
     max-width: 900px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+/* Faixa de cima: marca à esquerda, usuário à direita */
+.menu-topo {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 10px;
+    padding: 12px 0;
 }
 
 .menu-marca {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-right: 16px;
-    padding: 12px 0;
     color: #fff;
     font-size: 17px;
     font-weight: 700;
@@ -34,6 +38,58 @@
     font-size: 17px;
     line-height: 24px;
     text-align: center;
+}
+
+.menu-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cfd6ea;
+    font-size: 13px;
+}
+
+.menu-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1946c9;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center;
+}
+
+.menu-sair {
+    padding: 6px 14px;
+    border: 1.5px solid #f2c230;
+    border-radius: 8px;
+    color: #f2c230;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.menu-sair:hover {
+    background: #f2c230;
+    color: #1b2236;
+}
+
+.menu-sair:focus-visible,
+.menu-link:focus-visible,
+.menu-marca:focus-visible {
+    outline: 3px solid #f2c230;
+    outline-offset: 2px;
+}
+
+/* Faixa de baixo: links */
+.menu-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .menu-link {
@@ -55,26 +111,7 @@
     color: #fff;
 }
 
-.menu-espaco {
-    flex: 1;
-}
-
-.menu-usuario {
-    color: #9aa3bd;
-    font-size: 13px;
-    margin-right: 6px;
-}
-
-.menu-sair {
-    padding: 7px 14px;
-    background: #f2c230;
-    border-radius: 8px;
-    color: #1b2236;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.menu-sair:hover {
-    background: #ffd24d;
+/* Celular: esconde o nome e deixa só o círculo e o Sair */
+@media (max-width: 520px) {
+    .menu-nome { display: none; }
 }
