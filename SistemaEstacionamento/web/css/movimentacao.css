@@ -319,6 +319,33 @@ td.valor {
     transition: background 0.15s;
 }
 
+/* Listas de seleção */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #d3d6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:hover {
+    border-color: #aab0bd;
+}
+
+select:focus {
+    border-color: #be185d;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.18);
+}
+
+/* Aviso quando não há vaga livre */
+.dica.aviso {
+    color: #b3261e;
+    font-weight: 600;
+}
+
 .link-alterar { background: #fce7f3; color: #9d174d; }
 .link-excluir { background: #fdecea; color: #b3261e; }
 
