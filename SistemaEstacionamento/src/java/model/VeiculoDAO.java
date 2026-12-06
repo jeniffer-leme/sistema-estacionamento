@@ -16,24 +16,27 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "INSERT INTO veiculo (placa, modelo, cor, tipo, cliente_id) values (?, ?, ?, ?, ?)";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString( 1, t.getPlaca());
-        preparedStatement.setString( 2, t.getModelo());
-        preparedStatement.setString( 3, t.getCor());
-        preparedStatement.setString( 4, t.getTipo());
-        preparedStatement.setInt(5, t.getClienteId());
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "INSERT INTO veiculo (placa, modelo, cor, tipo, cliente_id) values (?, ?, ?, ?, ?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString( 1, t.getPlaca());
+            preparedStatement.setString( 2, t.getModelo());
+            preparedStatement.setString( 3, t.getCor());
+            preparedStatement.setString( 4, t.getTipo());
+            preparedStatement.setInt(5, t.getClienteId());
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -42,27 +45,30 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "UPDATE veiculo SET placa = ?, modelo = ?, cor = ?, tipo = ?, cliente_id = ? WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setString( 1, t.getPlaca());
-        preparedStatement.setString( 2, t.getModelo());
-        preparedStatement.setString( 3, t.getCor());
-        preparedStatement.setString( 4, t.getTipo());
-        
-        preparedStatement.setInt( 5, t.getClienteId());
-        
-        preparedStatement.setInt( 6, t.getId() );
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
-        }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
+        try {
+            String dml = "UPDATE veiculo SET placa = ?, modelo = ?, cor = ?, tipo = ?, cliente_id = ? WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setString( 1, t.getPlaca());
+            preparedStatement.setString( 2, t.getModelo());
+            preparedStatement.setString( 3, t.getCor());
+            preparedStatement.setString( 4, t.getTipo());
+
+            preparedStatement.setInt( 5, t.getClienteId());
+
+            preparedStatement.setInt( 6, t.getId() );
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+       } finally {
+           DataBaseConnections.getInstance().closeConnection(connection);
+       }
         
     }
 
@@ -71,20 +77,23 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        String dml = "DELETE FROM veiculo WHERE id = ?";
-        
-        PreparedStatement preparedStatement = connection.prepareStatement(dml);
-        
-        preparedStatement.setInt( 1, t.getId() );
-        
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+        try {
+            String dml = "DELETE FROM veiculo WHERE id = ?";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+
+            preparedStatement.setInt( 1, t.getId() );
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            preparedStatement.execute();
+
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        preparedStatement.execute();
-        
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
     }
 
@@ -97,33 +106,33 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        PreparedStatement preparedStatement = connection.prepareStatement(dql);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(dql)) {
         
-        preparedStatement.setInt( 1,  (int) values[0] );
+            preparedStatement.setInt( 1,  (int) values[0] );
+
+            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+                System.out.println(preparedStatement);
+            }
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    resultado = new Veiculo( (int) resultSet.getObject(1) );
+
+                    resultado.setPlaca((String) resultSet.getObject(2) );
+                    resultado.setModelo((String) resultSet.getObject(3) );
+                    resultado.setCor((String) resultSet.getObject(4) );
+                    resultado.setTipo((String) resultSet.getObject(5) );
+
+                    resultado.setClienteId((int) resultSet.getObject(6));
+                }
         
-        if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-            System.out.println(preparedStatement);
+            }
+
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        ResultSet resultSet = preparedStatement.executeQuery();
-        
-        boolean status = resultSet.next();
-        
-        if( status == true ) {
-            
-            resultado = new Veiculo( (int) resultSet.getObject(1) );
-            
-            resultado.setPlaca((String) resultSet.getObject(2) );
-            resultado.setModelo((String) resultSet.getObject(3) );
-            resultado.setCor((String) resultSet.getObject(4) );
-            resultado.setTipo((String) resultSet.getObject(5) );
-            
-            resultado.setClienteId((int) resultSet.getObject(6));
-        }
-        
-        resultSet.close();
-        preparedStatement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
         
@@ -138,27 +147,26 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-        Statement statement = connection.createStatement();
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(dql)) {
+        
+            while( resultSet.next() ) {
 
-        ResultSet resultSet = statement.executeQuery(dql);
+                Veiculo veiculo = new Veiculo( (int) resultSet.getObject( 1 ) );
+
+                veiculo.setPlaca((String) resultSet.getObject( 2 ) );
+                veiculo.setModelo((String) resultSet.getObject( 3 ) );
+                veiculo.setCor((String) resultSet.getObject(4) );
+                veiculo.setTipo((String) resultSet.getObject(5) );
+
+                veiculo.setClienteId((int) resultSet.getObject(6));
+
+                resultado.add(veiculo);
+            }
         
-        while( resultSet.next() ) {
-            
-            Veiculo veiculo = new Veiculo( (int) resultSet.getObject( 1 ) );
-            
-            veiculo.setPlaca((String) resultSet.getObject( 2 ) );
-            veiculo.setModelo((String) resultSet.getObject( 3 ) );
-            veiculo.setCor((String) resultSet.getObject(4) );
-            veiculo.setTipo((String) resultSet.getObject(5) );
-            
-            veiculo.setClienteId((int) resultSet.getObject(6));
-            
-            resultado.add(veiculo);
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
         }
-        
-        resultSet.close();
-        statement.close();
-        DataBaseConnections.getInstance().closeConnection(connection);
         
         return resultado;
         

@@ -43,28 +43,28 @@ public class VagaDAO extends DataAccessObject <Vaga> {
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
-         try {
-            String dml = "UPDATE vaga SET numero = ?, setor = ?, tipo = ?, status = ? WHERE id = ?";
+        try {
+           String dml = "UPDATE vaga SET numero = ?, setor = ?, tipo = ?, status = ? WHERE id = ?";
 
-            try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
+           try (PreparedStatement preparedStatement = connection.prepareStatement(dml)) {
 
-            preparedStatement.setString( 1, t.getNumero());
-            preparedStatement.setString( 2, t.getSetor());
-            preparedStatement.setString(3, t.getTipo());
-            preparedStatement.setString( 4, t.getStatus());
+           preparedStatement.setString( 1, t.getNumero());
+           preparedStatement.setString( 2, t.getSetor());
+           preparedStatement.setString(3, t.getTipo());
+           preparedStatement.setString( 4, t.getStatus());
 
-            preparedStatement.setInt( 5, t.getId() );
+           preparedStatement.setInt( 5, t.getId() );
 
-            if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
-                System.out.println(preparedStatement);
-            }
+           if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
+               System.out.println(preparedStatement);
+           }
 
-            preparedStatement.execute();
+           preparedStatement.execute();
 
-            }
-        } finally {
-            DataBaseConnections.getInstance().closeConnection(connection);
-        }
+           }
+       } finally {
+           DataBaseConnections.getInstance().closeConnection(connection);
+       }
     }
 
     @Override
