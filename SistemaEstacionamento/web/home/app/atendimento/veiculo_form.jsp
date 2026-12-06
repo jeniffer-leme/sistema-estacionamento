@@ -65,7 +65,7 @@
                     <div class="linha-dupla">
                         <div class="input-group">
                             <label for="placa">Placa</label>
-                            <input type="text" id="placa" name="placa" maxlength="7" pattern="[A-Za-z0-9]{7}" title="7 letras ou números, sem hífen" placeholder="ABC1D23" class="maiusculo" oninput="this.value = this.value.toUpperCase()" value="<%= editando ? esc(ve.getPlaca()) : "" %>" required>
+                            <input type="text" id="placa" name="placa" maxlength="7" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Placa no formato ABC1234 ou ABC1D23" placeholder="ABC1D23" class="maiusculo" autocomplete="off" oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase()" value="<%= editando ? esc(ve.getPlaca()) : "" %>" required>
                         </div>
                         
                         <div class="input-group">

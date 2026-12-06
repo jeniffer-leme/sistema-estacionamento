@@ -469,7 +469,13 @@ public class FrontController extends HttpServlet {
         String action = req.getParameter("action"); // new || update
         
         int id = Integer.parseInt( req.getParameter("id") );
+        
         String placa = req.getParameter("placa");
+        if (!placa.matches("[A-Z]{3}[0-9][A-Z0-9][0-9]{2}")) {
+            doError(req, resp, "Placa inválida", "Digite a placa no formato ABC1234 ou ABC1D23.");
+            return;
+        }
+        
         String modelo = req.getParameter("modelo");
         String cor = req.getParameter("cor");
         String tipo = req.getParameter("tipo");
