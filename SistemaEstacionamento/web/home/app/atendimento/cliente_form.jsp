@@ -60,12 +60,12 @@
                         <div class="linha-dupla">
                             <div class="input-group">
                                 <label for="cpf">CPF</label>
-                                <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" title="Digite os 11 números do CPF" placeholder="Somente números" value="<%= editando ? esc(ct.getCpf()) : "" %>" required>
+                                <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" pattern="[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}" title="Digite os 11 números do CPF" value="<%= editando ? esc(ct.getCpf()) : "" %>" required>
                             </div>
 
                             <div class="input-group">
                                 <label for="telefone">Telefone</label>
-                                <input type="text" id="telefone" name="telefone" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000" value="<%= editando ? esc(ct.getTelefone()) : "" %>" required>
+                                <input type="text" id="telefone" name="telefone" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Digite o DDD e o número do telefone" value="<%= editando ? esc(ct.getTelefone()) : "" %>" required>
                             </div>
                         </div>
 
@@ -84,6 +84,41 @@
 
             </div>
         </div>
+                        
+        <script>
+            function soNumeros(v) {
+                return v.replace(/\D/g, "");
+            }
+
+            function formatarCpf(v) {
+                var d = soNumeros(v).slice(0, 11);
+                var saida = d.slice(0, 3);
+                if (d.length > 3) saida += "." + d.slice(3, 6);
+                if (d.length > 6) saida += "." + d.slice(6, 9);
+                if (d.length > 9) saida += "-" + d.slice(9, 11);
+                return saida;
+            }
+
+            function formatarTelefone(v) {
+                var d = soNumeros(v).slice(0, 11);
+                if (d.length === 0) return "";
+                if (d.length <= 2) return "(" + d;
+                if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+                if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+                return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+            }
+
+            var cpf = document.getElementById("cpf");
+            var telefone = document.getElementById("telefone");
+
+            // Formata enquanto digita
+            cpf.addEventListener("input", function () { cpf.value = formatarCpf(cpf.value); });
+            telefone.addEventListener("input", function () { telefone.value = formatarTelefone(telefone.value); });
+
+            // Formata o valor que já veio do banco (ao editar)
+            cpf.value = formatarCpf(cpf.value);
+            telefone.value = formatarTelefone(telefone.value);
+        </script>
                         
     </body>
 </html>

@@ -14,6 +14,23 @@
     private static String dado(String s) {
         return (s == null || s.isEmpty()) ? "<span class=\"sem-dado\">-</span>" : esc(s);
     }
+
+    // Mostra o CPF como 000.000.000-00
+    private static String formatoCpf(String s) {
+        if (s == null) return "";
+        String d = s.replaceAll("\\D", "");
+        if (d.length() != 11) return esc(s);
+        return d.substring(0, 3) + "." + d.substring(3, 6) + "." + d.substring(6, 9) + "-" + d.substring(9);
+    }
+
+    // Mostra o telefone como (00) 00000-0000
+    private static String formatoTel(String s) {
+        if (s == null) return "";
+        String d = s.replaceAll("\\D", "");
+        if (d.length() == 11) return "(" + d.substring(0, 2) + ") " + d.substring(2, 7) + "-" + d.substring(7);
+        if (d.length() == 10) return "(" + d.substring(0, 2) + ") " + d.substring(2, 6) + "-" + d.substring(6);
+        return esc(s);
+    }
 %>
 
 <%
@@ -72,8 +89,8 @@
                                 <tr>
                                     <td><span class="id-pill"><%= ct.getId() %></span></td>
                                     <td class="nome"><span class="avatar"><%= esc(ini) %></span><%= esc(ct.getNome()) %></td>
-                                    <td class="nowrap"><%= esc(ct.getCpf()) %></td>
-                                    <td class="nowrap"><%= esc(ct.getTelefone()) %></td>
+                                    <td class="nowrap"><%= formatoCpf(ct.getCpf()) %></td>
+                                    <td class="nowrap"><%= formatoTel(ct.getTelefone()) %></td>
                                     <td class="email"><%= dado(ct.getEmail()) %></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar"

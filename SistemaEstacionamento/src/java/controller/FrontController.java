@@ -415,9 +415,18 @@ public class FrontController extends HttpServlet {
         
         int id = Integer.parseInt( req.getParameter("id") );
         String nome = req.getParameter("nome");
-        String cpf = req.getParameter("cpf");
-        String telefone = req.getParameter("telefone");
+        String cpf = req.getParameter("cpf").replaceAll("\\D", "");
+        String telefone = req.getParameter("telefone").replaceAll("\\D", "");
         String email = vazioParaNulo( req.getParameter("email") ); // email é opcional
+        
+        if (cpf.length() != 11) {
+            doError(req, resp, "CPF inválido", "O CPF precisa ter 11 números.");
+            return;
+        }
+        if (telefone.length() < 10 || telefone.length() > 11) {
+            doError(req, resp, "Telefone inválido", "O telefone precisa ter o DDD e 8 ou 9 números.");
+            return;
+        }
         
         Cliente ct = new Cliente(id); // bean
         ct.setNome(nome);
