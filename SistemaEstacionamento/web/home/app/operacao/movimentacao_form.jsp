@@ -77,6 +77,27 @@
         <title>Cadastro Movimentação</title>
         <link rel="stylesheet" href="<%= request.getContextPath() %>/css/movimentacao.css">
     </head>
+    
+    <script>
+        var entrada = document.getElementById("data_entrada");
+        var saida = document.getElementById("data_saida");
+
+        // Impede escolher uma saída anterior à entrada
+        function conferirDatas() {
+            saida.min = entrada.value;
+
+            if (saida.value && entrada.value && saida.value < entrada.value) {
+                saida.setCustomValidity("A saída não pode ser anterior à entrada.");
+            } else {
+                saida.setCustomValidity("");
+            }
+        }
+
+        entrada.addEventListener("change", conferirDatas);
+        saida.addEventListener("change", conferirDatas);
+        conferirDatas();
+    </script>
+
     <body>
 
         <%@include file="/home/app/modulos.jsp"%>
@@ -185,4 +206,4 @@
         </div>
 
     </body>
-</html>
+</html> 

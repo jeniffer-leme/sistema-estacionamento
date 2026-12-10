@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.time.LocalDateTime;
 import model.Cliente;
 import model.ClienteDAO;
 import model.Movimentacao;
@@ -515,10 +516,14 @@ public class FrontController extends HttpServlet {
         }
         
         String dataSaida = req.getParameter("data_saida");
-        if (dataSaida == null || dataSaida.isBlank()) {
-            dataSaida = null;
-        } else {
-            dataSaida = dataSaida.replace('T', ' ');
+        if (dataSaida != null && dataEntrada != null) {
+            LocalDateTime entrada = LocalDateTime.parse(dataEntrada.replace(' ', 'T'));
+            LocalDateTime saida = LocalDateTime.parse(dataSaida.replace(' ', 'T'));
+
+            if (saida.isBefore(entrada)) {
+                doError(req, resp, "Datas inválidas", "A data de saída não pode ser anterior à data de entrada.");
+                return;
+            }
         }
         
         String valorParam = req.getParameter("valor");
