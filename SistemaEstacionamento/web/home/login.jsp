@@ -47,6 +47,8 @@
                     <div class="alert" role="alert"><%= esc(msg) %></div>
                 <% } %>
 
+                <a class="btn-secundario" href="<%= request.getContextPath() %>/home?task=cadastro">Criar conta</a><br>
+                
                 <form action="<%= request.getContextPath() %>/home?task=login" method="post">
 
                     <div class="input-group">
@@ -58,8 +60,7 @@
                     <div class="input-group">
                         <label for="senha">Senha</label>
                         <div class="senha-campo">
-                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
-                                autocomplete="current-password" required <%= id.isEmpty() ? "" : "autofocus" %>>
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required <%= id.isEmpty() ? "" : "autofocus" %>>
                             <button type="button" class="btn-ver" id="btnVer">Mostrar</button>
                         </div>
                     </div>

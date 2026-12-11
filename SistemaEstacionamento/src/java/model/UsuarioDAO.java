@@ -8,6 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 public class UsuarioDAO extends DataAccessObject<Usuario> {
 
@@ -33,6 +34,61 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
             preparedStatement.execute();
 
             }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
+        }
+    }
+    
+    // Cadastro público: insere o usuário, descobre o Id gerado pelo banco e só então
+    // grava a senha, porque o hash da senha usa o Id (Id + senha).
+    public int cadastrar(Usuario t, String senhaPura) throws Exception {
+
+        Connection connection = DataBaseConnections.getInstance().getConnection();
+
+        try {
+            connection.setAutoCommit(false);
+
+            int idGerado;
+
+            String dml = "INSERT INTO usuario (nome, email, senha, id_tipo_usuario) values (?, ?, ?, ?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(dml, Statement.RETURN_GENERATED_KEYS)) {
+
+                preparedStatement.setString(1, t.getNome());
+                preparedStatement.setString(2, t.getEmail());
+                preparedStatement.setString(3, "temporaria"); // trocada logo abaixo
+                preparedStatement.setInt(4, t.getTipoUsuarioId());
+
+                if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                    System.out.println(preparedStatement);
+                }
+
+                preparedStatement.executeUpdate();
+
+                try (ResultSet chaves = preparedStatement.getGeneratedKeys()) {
+                    if (!chaves.next()) {
+                        throw new SQLException("Não foi possível obter o Id gerado para o usuário.");
+                    }
+                    idGerado = chaves.getInt(1);
+                }
+            }
+
+            t.setId(idGerado);
+            t.setSenha(senhaPura); // hash de Id + senha, igual ao que o login confere
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement("UPDATE usuario SET senha = ? WHERE id = ?")) {
+                preparedStatement.setString(1, t.getSenha());
+                preparedStatement.setInt(2, idGerado);
+                preparedStatement.executeUpdate();
+            }
+
+            connection.commit();
+
+            return idGerado;
+
+        } catch (Exception e) {
+            connection.rollback();
+            throw e;
         } finally {
             DataBaseConnections.getInstance().closeConnection(connection);
         }

@@ -24,6 +24,7 @@ import model.Veiculo;
 import model.VeiculoDAO;
 
 public class FrontController extends HttpServlet {
+    private static final int TIPO_USUARIO_CADASTRO = 1;
     
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -49,6 +50,8 @@ public class FrontController extends HttpServlet {
                 case "veiculo": doGetVeiculo(req, resp); break;
                 
                 case "movimentacao": doGetMovimentacao(req, resp); break;
+                
+                case "cadastro": doGetCadastro(req, resp); break;
 
                 case null:
                 default:
@@ -93,6 +96,8 @@ public class FrontController extends HttpServlet {
                 case "veiculo": doPostVeiculo(req, resp); break;
                 
                 case "movimentacao": doPostMovimentacao(req, resp); break;
+                
+                case "cadastro": doPostCadastro(req, resp); break;
 
                 case null:
                 default:
@@ -151,7 +156,6 @@ public class FrontController extends HttpServlet {
         }
                 
         req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
-        
     }
     
     // Administrador
@@ -287,8 +291,86 @@ public class FrontController extends HttpServlet {
         
     }
     
+    private void doGetCadastro(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        HttpSession sessao = req.getSession(false);
+        if( ( sessao != null ) && ( sessao.getAttribute("cadastro_id") != null ) ) {
+            req.setAttribute("idCadastrado", sessao.getAttribute("cadastro_id"));
+            req.setAttribute("nomeCadastrado", sessao.getAttribute("cadastro_nome"));
+            sessao.removeAttribute("cadastro_id");
+            sessao.removeAttribute("cadastro_nome");
+        }
+
+        req.getRequestDispatcher("/home/cadastro.jsp").forward(req, resp);
+    }
+
     
     
+    
+    private void doPostCadastro(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+
+        String nome = vazioParaNulo( req.getParameter("nome") );
+        String email = vazioParaNulo( req.getParameter("email") );
+        String senha = req.getParameter("senha");
+        String confirmar = req.getParameter("confirmar_senha");
+
+        if( nome == null ) nome = "";
+        if( email == null ) email = "";
+        if( senha == null ) senha = "";
+
+        String erro = null;
+
+        if( nome.isEmpty() || nome.length() > 100 ) {
+            erro = "Informe o seu nome (até 100 caracteres).";
+        } else if( !emailValido(email) || email.length() > 100 ) {
+            erro = "Digite um email no formato nome@exemplo.com.";
+        } else if( !senha.equals(confirmar) ) {
+            erro = "A confirmação da senha não confere.";
+        }
+
+        if( erro != null ) {
+            doErroCadastro(req, resp, erro, nome, email);
+            return;
+        }
+
+        Usuario us = new Usuario(0); 
+        us.setNome(nome);
+        us.setEmail(email);
+        us.setTipoUsuarioId(TIPO_USUARIO_CADASTRO);
+
+        try {
+
+            int idGerado = new UsuarioDAO().cadastrar(us, senha);
+
+            HttpSession sessao = req.getSession(true);
+            sessao.setAttribute("cadastro_id", idGerado);
+            sessao.setAttribute("cadastro_nome", nome);
+
+            resp.sendRedirect(req.getContextPath() + "/home?task=cadastro");
+
+        } catch (SQLException e) {
+
+            if( e.getErrorCode() == 1062 ) { // email repetido
+                doErroCadastro(req, resp, "Já existe um usuário com este email.", nome, email);
+                return;
+            }
+            if( e.getErrorCode() == 1452 ) { // tipo padrão não existe no banco
+                ExceptionLogTrack.getInstance().addLog(e);
+                doErroCadastro(req, resp, "O cadastro não está disponível no momento. Fale com o administrador.", nome, email);
+                return;
+            }
+            throw e;
+        }
+    }
+
+    private void doErroCadastro(HttpServletRequest req, HttpServletResponse resp, String msg, String nome, String email) throws ServletException, IOException {
+
+        req.setAttribute("msg", msg);
+        req.setAttribute("nome", nome);
+        req.setAttribute("email", email);
+        req.getRequestDispatcher("/home/cadastro.jsp").forward(req, resp);
+    }
+
     private void doPostLogin(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         int id = Integer.parseInt( req.getParameter("id") );
