@@ -29,7 +29,7 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             preparedStatement.setString( 4, t.getDataEntrada());
             preparedStatement.setString( 5, t.getDataSaida());
 
-            preparedStatement.setDouble(6, t.getValor());
+            preparedStatement.setObject(6, t.getValor());
 
 
             if( AppConfig.getInstance().getConfig("settings", "verbose").equals("true") ) {
@@ -137,10 +137,8 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
                         resultado.setDataSaida(resultSet.getObject(6).toString() ); 
                     }
 
-                    double val = resultSet.getDouble(7);
-                    if (!resultSet.wasNull()) {
-                        resultado.setValor(val);
-                    }
+                    java.math.BigDecimal valorBanco = resultSet.getBigDecimal(7);
+                    resultado.setValor(valorBanco == null ? null : valorBanco.doubleValue());
 
                 }
             }
@@ -180,10 +178,8 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             Timestamp tsSaida = resultSet.getTimestamp("data_saida");
             movimentacao.setDataSaida(tsSaida != null ? tsSaida.toLocalDateTime().toString() : null);
             
-            double val = resultSet.getDouble(7);
-            if (!resultSet.wasNull()) {
-                movimentacao.setValor(val);
-            }
+            java.math.BigDecimal valorBanco = resultSet.getBigDecimal(7);
+            movimentacao.setValor(valorBanco == null ? null : valorBanco.doubleValue());
             
             
             resultado.add(movimentacao);

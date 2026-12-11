@@ -7,7 +7,7 @@ public class Movimentacao {
     private int usuarioId;
     private String dataEntrada;
     private String dataSaida;
-    private double valor;
+    private Double valor;
 
     public Movimentacao(int id) {
         setId(id);
@@ -77,12 +77,12 @@ public class Movimentacao {
         this.dataSaida = dataSaida;
     }
 
-    public double getValor() {
+    public Double getValor() {
         return valor;
     }
 
-    public void setValor(double valor) {
-        if( valor < 0.0 ) {
+    public void setValor(Double valor) {
+        if( valor != null && valor < 0.0 ) {
             throw new IllegalArgumentException("valor não pode ser < 0.0");
         }
         this.valor = valor;
