@@ -33,12 +33,15 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+    
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Cadastro Veículo</title>
         <link rel="stylesheet" href="<%= request.getContextPath() %>/css/veiculo.css">
+        <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
+    
     <body>
         
         <%@include file="/home/app/modulos.jsp"%>

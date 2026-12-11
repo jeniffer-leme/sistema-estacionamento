@@ -7,6 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Menu</title>
         <link rel="stylesheet" href="<%= request.getContextPath() %>/css/menu.css">
+        <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     <body>
 

@@ -30,6 +30,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Tipo Usuários</title>
         <link rel="stylesheet" href="<%= ctx %>/css/tipousuario.css">
+        <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     <body>
 
