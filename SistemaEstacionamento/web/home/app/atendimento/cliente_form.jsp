@@ -28,7 +28,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Cadastro Cliente</title>
-        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/cliente.css">
+        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/atendimento/cliente.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     

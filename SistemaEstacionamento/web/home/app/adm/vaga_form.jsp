@@ -42,7 +42,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Cadastro Vaga</title>
-        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/vaga.css">
+        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/adm/vaga.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     

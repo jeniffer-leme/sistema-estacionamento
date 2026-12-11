@@ -30,7 +30,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Veículos</title>
-        <link rel="stylesheet" href="<%= ctx %>/css/veiculo.css">
+        <link rel="stylesheet" href="<%= ctx %>/css/atendimento/veiculo.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     

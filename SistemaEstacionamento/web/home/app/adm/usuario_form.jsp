@@ -27,7 +27,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Cadastro Usuário</title>
-        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/usuario.css">
+        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/adm/usuario.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
     
