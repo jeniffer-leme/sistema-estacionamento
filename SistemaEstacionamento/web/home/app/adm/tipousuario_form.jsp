@@ -51,12 +51,6 @@
                     <form action="<%= request.getContextPath() %>/home?task=tipousuario&action=<%= action %>" method="post">
 
                         <div class="input-group">
-                            <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? tpUs.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
-                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica este tipo." %></p>
-                        </div>
-
-                        <div class="input-group">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome" placeholder="Ex: Gerente" value="<%= editando ? esc(tpUs.getNome()) : "" %>">
                         </div>

@@ -48,12 +48,6 @@
                         
                 <div class="card-corpo">
                     <form action="<%= request.getContextPath() %>/home?task=cliente&action=<%= action %>" method="post">
-
-                        <div class="input-group">
-                            <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? ct.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
-                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica este cliente." %></p>
-                        </div>
                  
                         <div class="input-group">
                             <label for="nome">Nome</label>

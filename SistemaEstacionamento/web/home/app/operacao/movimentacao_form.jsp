@@ -118,12 +118,6 @@
                     <form action="<%= request.getContextPath() %>/home?task=movimentacao&action=<%= action %>" method="post">
 
                         <div class="input-group">
-                            <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? mv.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
-                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica esta movimentação." %></p>
-                        </div>
-
-                        <div class="input-group">
                             <label for="veiculo_id">Veículo</label>
                             <select id="veiculo_id" name="veiculo_id" required>
                                 <option value="">Selecione o veículo...</option>

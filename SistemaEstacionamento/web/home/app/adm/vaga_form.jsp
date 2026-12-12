@@ -29,7 +29,7 @@
     boolean editando = (vg != null);
 
     String[] tipos = {"CARRO", "MOTO", "CAMINHAO", "PCD"};
-    String[] statusLista = {"LIVRE", "OCUPADA", "MANUTENCAO"};
+    String[] statusLista = {"LIVRE", "MANUTENCAO"};
 
     String tipoAtual = (vg != null) ? vg.getTipo() : "";
     String statusAtual = (vg != null) ? vg.getStatus() : "LIVRE";
@@ -62,12 +62,6 @@
 
                 <div class="card-corpo">
                     <form action="<%= request.getContextPath() %>/home?task=vaga&action=<%= action %>" method="post">
-
-                        <div class="input-group">
-                            <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" inputmode="numeric" id="id" name="id" placeholder="Somente números" value="<%= editando ? vg.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
-                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "Número que identifica esta vaga no sistema." %></p>
-                        </div>
 
                         <div class="input-group">
                             <label for="numero">Número da vaga</label>

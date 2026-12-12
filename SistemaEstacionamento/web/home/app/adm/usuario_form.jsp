@@ -49,12 +49,6 @@
                     <form action="<%= request.getContextPath() %>/home?task=usuario&action=<%= action %>" method="post">
 
                         <div class="input-group">
-                            <label for="id">Id</label>
-                            <input type="text" pattern="[0-9]*" id="id" name="id" placeholder="Somente números" value="<%= editando ? us.getId() : "" %>" required <%= editando ? "readonly" : "" %>>
-                            <p class="dica"><%= editando ? "O Id não pode ser alterado." : "É com ele que a pessoa entra no sistema." %></p>
-                        </div>
-
-                        <div class="input-group">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome"placeholder="Nome completo" value="<%= editando ? esc(us.getNome()) : "" %>">
                         </div>
