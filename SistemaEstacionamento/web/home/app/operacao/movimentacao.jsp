@@ -82,7 +82,7 @@
                                 <th>Id</th>
                                 <th>Veículo</th>
                                 <th>Vaga</th>
-                                <th>Usuário</th>
+                                <th>Atendente</th>
                                 <th>Entrada</th>
                                 <th>Saída</th>
                                 <th>Valor</th>
