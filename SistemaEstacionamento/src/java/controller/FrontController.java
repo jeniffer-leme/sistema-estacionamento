@@ -583,20 +583,20 @@ public class FrontController extends HttpServlet {
     
     // Operação
     private void doPostMovimentacao(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        
+
         String action = req.getParameter("action"); // new || update
-        
+
         int id = Integer.parseInt( req.getParameter("id") );
         int veiculoId = Integer.parseInt( req.getParameter("veiculo_id") );
         int vagaId = Integer.parseInt( req.getParameter("vaga_id") );
         int usuarioId = Integer.parseInt( req.getParameter("usuario_id") );
-        
+
         String dataEntrada = req.getParameter("data_entrada");
         if (dataEntrada != null && !dataEntrada.isBlank()) {
             dataEntrada = dataEntrada.replace('T', ' ');
         }
 
-        // Saída é opcional: campo em branco vira null (o veículo ainda está no pátio)
+        // Saída é opcional: campo em branco vira null (o veículo ainda está na vaga)
         String dataSaida = vazioParaNulo( req.getParameter("data_saida") );
         if (dataSaida != null) {
             dataSaida = dataSaida.replace('T', ' ');
@@ -611,10 +611,10 @@ public class FrontController extends HttpServlet {
                 return;
             }
         }
-        
+
         String valorParam = req.getParameter("valor");
         Double valor = (valorParam == null || valorParam.isBlank()) ? null : Double.parseDouble(valorParam.replace(',', '.'));
-        
+
         Movimentacao mv = new Movimentacao(id); // bean
         mv.setVeiculoId(veiculoId);
         mv.setVagaId(vagaId);
@@ -623,16 +623,57 @@ public class FrontController extends HttpServlet {
         mv.setDataSaida(dataSaida);
         mv.setValor(valor);
 
-        
         MovimentacaoDAO dao = new MovimentacaoDAO(); // dao
-        
-        if( action.equals("new") ) dao.insert( mv );
-        
-        if( action.equals("update") ) dao.update( mv );
-        
+        VagaDAO vagaDao = new VagaDAO();
+
+        boolean aberta = (dataSaida == null); // sem saída = veículo ainda ocupando a vaga
+
+        if( action.equals("new") ) {
+
+            Vaga vaga = vagaDao.getUnique(vagaId);
+
+            if( aberta && vaga != null && !"LIVRE".equals(vaga.getStatus()) ) {
+                doError(req, resp, "Vaga indisponível", "A vaga " + vaga.getNumero() + " está " + vaga.getStatus() + ".");
+                return;
+            }
+
+            dao.insert( mv );
+
+            if( aberta ) {
+                vagaDao.atualizarStatus(vagaId, "OCUPADA");
+            }
+        }
+
+        if( action.equals("update") ) {
+
+            Movimentacao antiga = dao.getUnique(id);
+            boolean trocouVaga = ( antiga != null ) && ( antiga.getVagaId() != vagaId );
+
+            Vaga nova = vagaDao.getUnique(vagaId);
+
+            if( aberta && trocouVaga && nova != null && !"LIVRE".equals(nova.getStatus()) ) {
+                doError(req, resp, "Vaga indisponível", "A vaga " + nova.getNumero() + " está " + nova.getStatus() + ".");
+                return;
+            }
+
+            dao.update( mv );
+
+            // Mudou de vaga: a antiga, se estava ocupada por esta movimentação, é liberada
+            if( trocouVaga && antiga.getDataSaida() == null ) {
+                Vaga velha = vagaDao.getUnique(antiga.getVagaId());
+                if( velha != null && "OCUPADA".equals(velha.getStatus()) ) {
+                    vagaDao.atualizarStatus(antiga.getVagaId(), "LIVRE");
+                }
+            }
+
+            if( aberta ) {
+                vagaDao.atualizarStatus(vagaId, "OCUPADA");
+            } else if( nova != null && "OCUPADA".equals(nova.getStatus()) ) {
+                vagaDao.atualizarStatus(vagaId, "LIVRE"); // saiu: libera, sem mexer em MANUTENCAO
+            }
+        }
+
         resp.sendRedirect(req.getContextPath() + "/home/app/operacao/movimentacao.jsp");
-        
     }
-    
     
 }

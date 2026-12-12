@@ -66,6 +66,27 @@ public class VagaDAO extends DataAccessObject <Vaga> {
            DataBaseConnections.getInstance().closeConnection(connection);
        }
     }
+    
+    public void atualizarStatus(int vagaId, String status) throws Exception {
+
+        Connection connection = DataBaseConnections.getInstance().getConnection();
+
+        try {
+            try (PreparedStatement preparedStatement = connection.prepareStatement("UPDATE vaga SET status = ? WHERE id = ?")) {
+
+                preparedStatement.setString(1, status);
+                preparedStatement.setInt(2, vagaId);
+
+                if (AppConfig.getInstance().getConfig("settings", "verbose").equals("true")) {
+                    System.out.println(preparedStatement);
+                }
+
+                preparedStatement.execute();
+            }
+        } finally {
+            DataBaseConnections.getInstance().closeConnection(connection);
+        }
+    }
 
     @Override
     public void delete(Vaga t) throws Exception {
