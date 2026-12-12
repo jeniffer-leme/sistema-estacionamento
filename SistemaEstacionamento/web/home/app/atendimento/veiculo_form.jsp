@@ -60,6 +60,10 @@
             <div class="card-corpo">
                 <form action="<%= request.getContextPath() %>/home?task=veiculo&action=<%= action %>" method="post">
                     
+                    <% if (editando) { %>
+                        <input type="hidden" name="id" value="<%= ve.getId() %>">
+                    <% } %>
+
                     <div class="linha-dupla">
                         <div class="input-group">
                             <label for="placa">Placa</label>

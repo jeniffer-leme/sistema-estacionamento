@@ -118,6 +118,10 @@
                 <div class="card-corpo">
                     <form action="<%= request.getContextPath() %>/home?task=movimentacao&action=<%= action %>" method="post">
 
+                        <% if (editando) { %>
+                            <input type="hidden" name="id" value="<%= mv.getId() %>">
+                        <% } %>
+
                         <div class="input-group">
                             <label for="veiculo_id">Veículo</label>
                             <select id="veiculo_id" name="veiculo_id" required>

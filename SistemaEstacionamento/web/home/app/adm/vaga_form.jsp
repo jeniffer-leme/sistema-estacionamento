@@ -64,6 +64,10 @@
                 <div class="card-corpo">
                     <form action="<%= request.getContextPath() %>/home?task=vaga&action=<%= action %>" method="post">
 
+                        <% if (editando) { %>
+                            <input type="hidden" name="id" value="<%= vg.getId() %>">
+                        <% } %>
+                        
                         <div class="input-group">
                             <label for="numero">Número da vaga</label>
                             <input type="text" id="numero" name="numero" maxlength="10" placeholder="Ex.: A-01" value="<%= editando ? esc(vg.getNumero()) : "" %>" required>

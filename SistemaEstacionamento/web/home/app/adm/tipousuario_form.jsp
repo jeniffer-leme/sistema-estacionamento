@@ -51,6 +51,10 @@
                     
                     <form action="<%= request.getContextPath() %>/home?task=tipousuario&action=<%= action %>" method="post">
 
+                        <% if (editando) { %>
+                            <input type="hidden" name="id" value="<%= tpUs.getId() %>">
+                        <% } %>
+
                         <div class="input-group">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome" placeholder="Ex: Gerente" value="<%= editando ? esc(tpUs.getNome()) : "" %>">

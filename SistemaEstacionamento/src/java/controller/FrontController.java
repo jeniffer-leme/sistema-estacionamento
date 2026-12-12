@@ -446,7 +446,7 @@ public class FrontController extends HttpServlet {
         
         String action = req.getParameter("action"); // new || update
         
-        int id = Integer.parseInt( req.getParameter("id") );
+        int id = lerId(req);
         String nome = req.getParameter("nome"); // sem o tratamento do vazio como null
         
         String email = req.getParameter("email").trim();
@@ -484,7 +484,7 @@ public class FrontController extends HttpServlet {
         
         String action = req.getParameter("action"); // new || update
         
-        int id = Integer.parseInt(req.getParameter("id"));
+        int id = lerId(req);
         String numero = req.getParameter("numero");
         String setor = req.getParameter("setor");
         String tipo = req.getParameter("tipo");
@@ -555,7 +555,7 @@ public class FrontController extends HttpServlet {
         
         String action = req.getParameter("action"); // new || update
         
-        int id = Integer.parseInt( req.getParameter("id") );
+        int id = lerId(req);
         
         String placa = req.getParameter("placa");
         if (!placa.matches("[A-Z]{3}[0-9][A-Z0-9][0-9]{2}")) {
@@ -591,7 +591,7 @@ public class FrontController extends HttpServlet {
 
         String action = req.getParameter("action"); // new || update
 
-        int id = Integer.parseInt( req.getParameter("id") );
+        int id = lerId(req);
         int veiculoId = Integer.parseInt( req.getParameter("veiculo_id") );
         int vagaId = Integer.parseInt( req.getParameter("vaga_id") );
         int usuarioId = Integer.parseInt( req.getParameter("usuario_id") );

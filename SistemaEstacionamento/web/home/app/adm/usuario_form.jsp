@@ -49,6 +49,10 @@
                 <div class="card-corpo">
                     <form action="<%= request.getContextPath() %>/home?task=usuario&action=<%= action %>" method="post">
 
+                        <% if (editando) { %>
+                            <input type="hidden" name="id" value="<%= us.getId() %>">
+                        <% } %>
+
                         <div class="input-group">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome"placeholder="Nome completo" value="<%= editando ? esc(us.getNome()) : "" %>">
