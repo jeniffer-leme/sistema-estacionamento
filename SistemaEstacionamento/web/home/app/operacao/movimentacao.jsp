@@ -49,6 +49,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Movimentações</title>
+        <link rel="stylesheet" href="<%= ctx %>/css/comum.css">
         <link rel="stylesheet" href="<%= ctx %>/css/operacao/movimentacao.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>

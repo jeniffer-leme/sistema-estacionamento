@@ -1,58 +1,12 @@
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body {
-    margin: 0;
-    background: #eceae6;
-    color: #1b2236;
-}
-
-.pagina {
-    max-width: 900px;
-    margin: 28px auto;
-    padding: 0 20px;
-}
-
-.pagina.estreita {
-    max-width: 480px;
-}
-
-/* Cartão */
-.card {
-    background: #fff;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(27, 34, 54, 0.12);
-}
-
-.card-topo {
-    background: #2b3240;
-    color: #fff;
-    padding: 20px 28px;
-    border-bottom: 5px solid #f2c230;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.card-topo h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-}
-
-.card-topo .sub {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: #b9c0d0;
-}
-
-.card-corpo {
-    padding: 28px 32px 32px;
+:root {
+    --cor: #2b3240;
+    --cor-sub: #b9c0d0;
+    --cor-escura: #161a22;
+    --cor-hover: #3a4356;
+    --linha-hover: #f7f8fb;
+    --alt-fundo: #e6e9f0;
+    --alt-texto: #2b3240;
+    --alt-hover: #d6dae5;
 }
 
 /* Resumo de vagas */
@@ -92,23 +46,6 @@ body {
 .resumo-item.manutencao strong { color: #8a6200; }
 
 /* Formulário */
-.input-group {
-    margin-bottom: 18px;
-}
-
-.linha-dupla {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-}
-
-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #444;
-}
 
 input[type="text"],
 select {
@@ -131,112 +68,6 @@ select:focus {
     border-color: #2b3240;
     outline: none;
     box-shadow: 0 0 0 3px rgba(43, 50, 64, 0.2);
-}
-
-input[readonly] {
-    background: #f3f4f7;
-    color: #6b7280;
-}
-
-.dica {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: #5b6475;
-}
-
-/* Botões */
-.btn {
-    display: inline-block;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.btn:focus-visible,
-.link-alterar:focus-visible,
-.link-excluir:focus-visible {
-    outline: 3px solid #f2c230;
-    outline-offset: 2px;
-}
-
-.btn-submit {
-    background: #2b3240;
-    color: #fff;
-    border-bottom: 3px solid #161a22;
-}
-
-.btn-submit:hover { background: #3a4356; }
-
-.btn-claro {
-    background: #eef0f5;
-    color: #444;
-}
-
-.btn-claro:hover { background: #e0e3eb; }
-
-.btn-amarelo {
-    padding: 9px 16px;
-    background: #f2c230;
-    color: #1b2236;
-}
-
-.btn-amarelo:hover { background: #ffd24d; }
-
-.acoes-form {
-    display: flex;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.acoes-form .btn-submit { flex: 1; }
-
-/* Tabela */
-.tabela-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th {
-    text-align: left;
-    padding: 13px 18px;
-    background: #f5f6fa;
-    color: #555;
-    font-weight: 600;
-    border-bottom: 1px solid #e2e5ec;
-}
-
-td {
-    padding: 14px 18px;
-    border-bottom: 1px solid #eceef3;
-    vertical-align: middle;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
-}
-
-tbody tr:hover { background: #f7f8fb; }
-
-.col-acoes {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.vazio {
-    text-align: center;
-    color: #777;
-    padding: 36px 16px;
-    line-height: 1.7;
 }
 
 /* Número da vaga em plaquinha */
@@ -285,25 +116,6 @@ tbody tr:hover { background: #f7f8fb; }
 .badge.st-livre      { background: #e3f6e8; color: #1e7a3a; }
 .badge.st-ocupada    { background: #fdecea; color: #b3261e; }
 .badge.st-manutencao { background: #fff4d6; color: #8a6200; }
-
-/* Botões da tabela */
-.link-alterar,
-.link-excluir {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.15s;
-}
-
-.link-alterar { background: #e6e9f0; color: #2b3240; }
-.link-excluir { background: #fdecea; color: #b3261e; }
-
-.link-alterar:hover { background: #d6dae5; }
-.link-excluir:hover { background: #fadbd7; }
 
 /* Celular */
 @media (max-width: 520px) {

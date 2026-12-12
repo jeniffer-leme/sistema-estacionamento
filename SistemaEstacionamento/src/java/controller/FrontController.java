@@ -157,6 +157,11 @@ public class FrontController extends HttpServlet {
         req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
     }
     
+    private int lerId(HttpServletRequest req) {
+        String v = req.getParameter("id");
+        return (v == null || v.isBlank()) ? 0 : Integer.parseInt(v.trim());
+    }
+    
     // Administrador
     private void doGetTipoUsuario(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
@@ -467,7 +472,7 @@ public class FrontController extends HttpServlet {
         
         UsuarioDAO dao = new UsuarioDAO(); // dao
         
-        if( action.equals("new") ) dao.insert( us );
+        if( action.equals("new") ) dao.cadastrar( us, senha ); // grava e calcula o hash com o Id gerado
         
         if( action.equals("update") ) dao.update( us );
         
@@ -508,7 +513,7 @@ public class FrontController extends HttpServlet {
         
         String action = req.getParameter("action"); // new || update
         
-        int id = Integer.parseInt( req.getParameter("id") );
+        int id = lerId(req);
         String nome = req.getParameter("nome");
         
         String cpf = req.getParameter("cpf").replaceAll("\\D", "");

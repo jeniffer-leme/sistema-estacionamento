@@ -1,69 +1,12 @@
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body {
-    margin: 0;
-    background: #eceae6;
-    color: #1b2236;
-}
-
-.pagina {
-    max-width: 900px;
-    margin: 28px auto;
-    padding: 0 20px;
-}
-
-.pagina.estreita {
-    max-width: 480px;
-}
-
-.card {
-    background: #fff;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(27, 34, 54, 0.12);
-}
-
-.card-topo {
-    background: #0f766e;
-    color: #fff;
-    padding: 20px 28px;
-    border-bottom: 5px solid #f2c230;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.card-topo h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-}
-
-.card-topo .sub {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: #d3f0ec;
-}
-
-.card-corpo {
-    padding: 28px 32px 32px;
-}
-
-.input-group {
-    margin-bottom: 18px;
-}
-
-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #444;
+:root {
+    --cor: #0f766e;
+    --cor-sub: #d3f0ec;
+    --cor-escura: #0a524c;
+    --cor-hover: #12897f;
+    --linha-hover: #f6fbfa;
+    --alt-fundo: #dff3f1;
+    --alt-texto: #0f766e;
+    --alt-hover: #c9ebe7;
 }
 
 input[type="text"],
@@ -86,17 +29,6 @@ input[type="password"]:focus {
     border-color: #0f766e;
     outline: none;
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
-}
-
-input[readonly] {
-    background: #f3f4f7;
-    color: #6b7280;
-}
-
-.dica {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: #5b6475;
 }
 
 .senha-campo {
@@ -126,88 +58,6 @@ input[readonly] {
     background: #e7f6f4;
 }
 
-.btn {
-    display: inline-block;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.btn:focus-visible,
-.btn-ver:focus-visible,
-.link-alterar:focus-visible,
-.link-excluir:focus-visible {
-    outline: 3px solid #f2c230;
-    outline-offset: 2px;
-}
-
-.btn-submit {
-    background: #0f766e;
-    color: #fff;
-    border-bottom: 3px solid #0a524c;
-}
-
-.btn-submit:hover { background: #12897f; }
-
-.btn-claro {
-    background: #eef0f5;
-    color: #444;
-}
-
-.btn-claro:hover { background: #e0e3eb; }
-
-.btn-amarelo {
-    padding: 9px 16px;
-    background: #f2c230;
-    color: #1b2236;
-}
-
-.btn-amarelo:hover { background: #ffd24d; }
-
-.acoes-form {
-    display: flex;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.acoes-form .btn-submit { flex: 1; }
-
-.tabela-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th {
-    text-align: left;
-    padding: 13px 18px;
-    background: #f5f6fa;
-    color: #555;
-    font-weight: 600;
-    border-bottom: 1px solid #e2e5ec;
-}
-
-td {
-    padding: 14px 18px;
-    border-bottom: 1px solid #eceef3;
-    vertical-align: middle;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
-}
-
-tbody tr:hover { background: #f6fbfa; }
-
 td.nome {
     font-weight: 600;
     white-space: nowrap;
@@ -215,30 +65,6 @@ td.nome {
 
 td.email {
     color: #5b6275;
-}
-
-.col-acoes {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.vazio {
-    text-align: center;
-    color: #777;
-    padding: 36px 16px;
-    line-height: 1.7;
-}
-
-.id-pill {
-    display: inline-block;
-    min-width: 34px;
-    padding: 3px 9px;
-    background: #eef0f5;
-    border-radius: 6px;
-    color: #555;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
 }
 
 .avatar {
@@ -265,21 +91,3 @@ td.email {
     font-size: 12px;
     font-weight: 600;
 }
-
-.link-alterar,
-.link-excluir {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.15s;
-}
-
-.link-alterar { background: #dff3f1; color: #0f766e; }
-.link-excluir { background: #fdecea; color: #b3261e; }
-
-.link-alterar:hover { background: #c9ebe7; }
-.link-excluir:hover { background: #fadbd7; }
