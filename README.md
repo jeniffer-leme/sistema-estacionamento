@@ -13,7 +13,8 @@ O sistema controla clientes, veículos, vagas e a entrada e saída de veículos,
 ---
  
 ## 📑 Sumário
- 
+
+ - [Telas](#-telas)
 - [Funcionalidades](#-funcionalidades)
 - [Perfis de acesso](#-perfis-de-acesso)
 - [Regras de negócio](#-regras-de-negócio)
@@ -28,6 +29,18 @@ O sistema controla clientes, veículos, vagas e a entrada e saída de veículos,
 - [Autora](#-autora)
 - [Licença](#-licença)
  
+---
+
+## 📸 Telas
+
+| Login | Criar conta |
+|---|---|
+| ![Login](docs/login.png) | ![Cadastro](docs/cadastro.png) |
+
+| Menu | Movimentações |
+|---|---|
+| ![Menu](docs/menu.png) | ![Movimentações](docs/movimentacao.png) |
+
 ---
  
 ## ✨ Funcionalidades
