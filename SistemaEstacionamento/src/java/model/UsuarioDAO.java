@@ -186,7 +186,7 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
     public ArrayList<Usuario> getAll() throws Exception {
         ArrayList<Usuario> resultado = new ArrayList<>();
         
-        String dql = "SELECT * FROM usuario";
+        String dql = "SELECT * FROM vw_usuario_detalhe ORDER BY id";
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
@@ -200,7 +200,8 @@ public class UsuarioDAO extends DataAccessObject<Usuario> {
                 usuario.setNome((String) resultSet.getObject(2));
                 usuario.setEmail((String) resultSet.getObject(3));
                 usuario.setSenhaHash((String) resultSet.getObject(4));
-                usuario.setTipoUsuarioId((int) resultSet.getObject(5)); // Corrigido para int
+                usuario.setTipoUsuarioId((int) resultSet.getObject(5)); 
+                usuario.setTipoUsuarioNome(resultSet.getString("tipo_usuario_nome"));
 
                 resultado.add(usuario);
             }

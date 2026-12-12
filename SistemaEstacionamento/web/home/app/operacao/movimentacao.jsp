@@ -4,6 +4,12 @@
 <%@page import="model.MovimentacaoDAO" %>
 
 <%!
+    private static String esc(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
     // Converte 2026-11-14 12:00:00 em 14/11/2026 12:00 (funciona com Timestamp, LocalDateTime ou texto)
     private static String data(Object o) {
         if (o == null) return "";
@@ -101,9 +107,9 @@
                             
                             <tr>
                                     <td><span class="id-pill"><%= mv.getId() %></span></td>
-                                    <td><span class="chip veiculo">Veículo <%= mv.getVeiculoId() %></span></td>
-                                    <td><span class="chip vaga">Vaga <%= mv.getVagaId() %></span></td>
-                                    <td><span class="chip usuario">Usuário <%= mv.getUsuarioId() %></span></td>
+                                    <td><span class="chip veiculo"><%= esc(mv.getVeiculoPlaca()) %></span></td>
+                                    <td><span class="chip vaga"><%= esc(mv.getVagaNumero()) %></span></td>
+                                    <td><span class="chip usuario"><%= esc(mv.getUsuarioNome()) %></span></td>
                                     <td class="nowrap"><%= data(mv.getDataEntrada()) %></td>
                                     <td class="nowrap">
                                         <% if (saida == null) { %>

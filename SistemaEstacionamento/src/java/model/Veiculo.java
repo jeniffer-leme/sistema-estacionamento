@@ -7,6 +7,8 @@ public class Veiculo {
     private String cor;
     private String tipo;
     private int clienteId;
+    
+    private String clienteNome;
 
     public Veiculo(int id) {
         setId(id);
@@ -79,5 +81,12 @@ public class Veiculo {
         this.clienteId = clienteId;
     }
     
+    public String getClienteNome() { 
+        return clienteNome; 
+    }
     
+    public void setClienteNome(String clienteNome) { 
+        this.clienteNome = clienteNome; 
+    }
+
 }

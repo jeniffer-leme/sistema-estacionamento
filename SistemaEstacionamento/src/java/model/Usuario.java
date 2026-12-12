@@ -9,7 +9,9 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
-    private int tipoUsuarioId; // Alterado de String perfil para int tipoUsuarioId
+    private int tipoUsuarioId; 
+    
+    private String tipoUsuarioNome;
 
     public Usuario(int id) {
         setId(id);
@@ -79,4 +81,13 @@ public class Usuario {
         }
         this.tipoUsuarioId = tipoUsuarioId;
     }
+    
+    public String getTipoUsuarioNome() { 
+        return tipoUsuarioNome; 
+    }
+    
+    public void setTipoUsuarioNome(String tipoUsuarioNome) { 
+        this.tipoUsuarioNome = tipoUsuarioNome; 
+    }
+
 }

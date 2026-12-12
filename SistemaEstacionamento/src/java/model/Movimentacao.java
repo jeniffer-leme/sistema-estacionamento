@@ -8,6 +8,11 @@ public class Movimentacao {
     private String dataEntrada;
     private String dataSaida;
     private Double valor;
+    
+    private String veiculoPlaca;
+    private String vagaNumero;
+    private String usuarioNome;
+
 
     public Movimentacao(int id) {
         setId(id);
@@ -88,5 +93,28 @@ public class Movimentacao {
         this.valor = valor;
     }
     
+    public String getVeiculoPlaca() { 
+        return veiculoPlaca; 
+    }
+    
+    public void setVeiculoPlaca(String veiculoPlaca) { 
+        this.veiculoPlaca = veiculoPlaca; 
+    }
+
+    public String getVagaNumero() { 
+        return vagaNumero; 
+    }
+    
+    public void setVagaNumero(String vagaNumero) { 
+        this.vagaNumero = vagaNumero; 
+    }
+
+    public String getUsuarioNome() { 
+        return usuarioNome; 
+    }
+    
+    public void setUsuarioNome(String usuarioNome) { 
+        this.usuarioNome = usuarioNome; 
+    }
     
 }

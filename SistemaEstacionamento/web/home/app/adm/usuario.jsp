@@ -69,7 +69,7 @@
                                     <td><span class="id-pill"><%= us.getId() %></span></td>
                                     <td class="nome"><span class="avatar"><%= esc(ini) %></span><%= esc(us.getNome()) %></td>
                                     <td class="email"><%= esc(us.getEmail()) %></td>
-                                    <td><span class="chip">Tipo <%= us.getTipoUsuarioId() %></span></td>
+                                    <td><span class="chip"><%= esc(us.getTipoUsuarioNome()) %></span></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar"
                                            href="<%= ctx %>/home/app/adm/usuario_form.jsp?id=<%= us.getId() %>">Alterar</a>

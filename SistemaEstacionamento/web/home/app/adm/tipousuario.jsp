@@ -28,7 +28,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Tipo Usuários</title>
+        <title>Tipos de Usuários</title>
         <link rel="stylesheet" href="<%= ctx %>/css/adm/tipousuario.css">
         <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/img/favicon.svg">
     </head>
@@ -41,7 +41,7 @@
 
                 <div class="card-topo">
                     <div>
-                        <h1>Tipo Usuários</h1>
+                        <h1>Tipos de Usuários</h1>
                         <p class="sub"><%= lista.size() %> <%= lista.size() == 1 ? "tipo cadastrado" : "tipos cadastrados" %></p>
                     </div>
                     <a href="<%= ctx %>/home/app/adm/tipousuario_form.jsp" class="btn btn-amarelo">+ Adicionar</a>

@@ -52,7 +52,7 @@
 
             <% if( ehAdministrador ) { %>
                 <a class="menu-link <%= uri.contains("/tipousuario") ? "ativo" : "" %>"
-                   href="<%= menuCtx %>/home/app/adm/tipousuario.jsp">Tipos Usuário</a>
+                   href="<%= menuCtx %>/home/app/adm/tipousuario.jsp">Tipos Usuários</a>
 
                 <a class="menu-link <%= uri.contains("/usuario") ? "ativo" : "" %>"
                    href="<%= menuCtx %>/home/app/adm/usuario.jsp">Usuários</a>

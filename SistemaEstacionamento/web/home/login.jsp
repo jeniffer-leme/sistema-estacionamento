@@ -47,8 +47,6 @@
                     <div class="alert" role="alert"><%= esc(msg) %></div>
                 <% } %>
 
-                <a class="btn-secundario" href="<%= request.getContextPath() %>/home?task=cadastro">Criar conta</a><br>
-                
                 <form action="<%= request.getContextPath() %>/home?task=login" method="post">
 
                     <div class="input-group">
@@ -68,6 +66,9 @@
                     <button type="submit" class="btn-submit">Entrar</button>
 
                 </form>
+                            
+               <a class="btn-secundario" href="<%= request.getContextPath() %>/home?task=cadastro">Criar conta</a>          
+                            
             <p class="login-rodape">Controle de estacionamento</p>
             </div>
         </div>

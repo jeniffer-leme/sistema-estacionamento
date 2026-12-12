@@ -156,7 +156,7 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
         
         ArrayList<Movimentacao> resultado = new ArrayList<>();
         
-        String dql = "SELECT * FROM movimentacao";
+        String dql = "SELECT * FROM vw_movimentacao_detalhe ORDER BY id";
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
@@ -181,6 +181,9 @@ public class MovimentacaoDAO extends DataAccessObject <Movimentacao> {
             java.math.BigDecimal valorBanco = resultSet.getBigDecimal(7);
             movimentacao.setValor(valorBanco == null ? null : valorBanco.doubleValue());
             
+            movimentacao.setVeiculoPlaca(resultSet.getString("veiculo_placa"));
+            movimentacao.setVagaNumero(resultSet.getString("vaga_numero"));
+            movimentacao.setUsuarioNome(resultSet.getString("usuario_nome"));
             
             resultado.add(movimentacao);
             

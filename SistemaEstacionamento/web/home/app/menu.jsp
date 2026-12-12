@@ -33,7 +33,7 @@
 
                         <a class="atalho azul" href="<%= menuCtx %>/home/app/adm/tipousuario.jsp">
                             <span class="icone">T</span>
-                            <strong>Tipos Usuário</strong>
+                            <strong>Tipos Usuários</strong>
                             <span class="desc">Perfis e módulos de acesso</span>
                         </a>
 

@@ -143,7 +143,7 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
         
         ArrayList<Veiculo> resultado = new ArrayList<>();
         
-        String dql = "SELECT * FROM veiculo";
+        String dql = "SELECT * FROM vw_veiculo_detalhe ORDER BY id";
         
         Connection connection = DataBaseConnections.getInstance().getConnection();
         
@@ -160,6 +160,7 @@ public class VeiculoDAO extends DataAccessObject <Veiculo> {
                 veiculo.setTipo((String) resultSet.getObject(5) );
 
                 veiculo.setClienteId((int) resultSet.getObject(6));
+                veiculo.setClienteNome(resultSet.getString("cliente_nome"));
 
                 resultado.add(veiculo);
             }

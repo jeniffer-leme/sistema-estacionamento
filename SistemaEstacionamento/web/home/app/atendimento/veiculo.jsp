@@ -77,7 +77,7 @@
                                     <td class="modelo"><%= esc(ve.getModelo()) %></td>
                                     <td><%= esc(ve.getCor()) %></td>
                                     <td><span class="tipo"><%= rotulo(ve.getTipo()) %></span></td>
-                                    <td><span class="chip">Cliente <%= ve.getClienteId() %></span></td>
+                                    <td><span class="chip"><%= esc(ve.getClienteNome()) %></span></td>
                                     <td class="col-acoes">
                                         <a class="link-alterar"
                                            href="<%= ctx %>/home/app/atendimento/veiculo_form.jsp?id=<%= ve.getId() %>">Alterar</a>
