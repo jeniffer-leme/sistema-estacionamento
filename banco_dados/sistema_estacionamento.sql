@@ -64,10 +64,12 @@ CREATE TABLE movimentacao (
     FOREIGN KEY(usuario_id) REFERENCES usuario(id)
 );
 
-insert into tipo_usuario values ( 1024, 'Maria', 'S',  'S',  'S' );
+
+INSERT INTO tipo_usuario VALUES ( 1, 'Acesso', 'N', 'N', 'N' );
 
 INSERT INTO usuario (id, nome, email, senha, id_tipo_usuario) 
-VALUES (1024, 'Admin', 'admin@email.com', '192ad82b61931a696f246ceb68fc37d698506be05a2b296b65ddd82492c9411b', 1024);
+VALUES (1, 'Admin', 'admin@email.com', 'd17f25ecfbcc7857f7bebea469308be0b2580943e96d13a3ad98a13675c4bfc2', 1);
+
 
 SELECT * FROM tipo_usuario;
 SELECT * FROM usuario;
