@@ -137,7 +137,7 @@ public class FrontController extends HttpServlet {
         return ( s == null || s.isBlank() ) ? null : s.trim();
     }
     
-    // Confere se o email está no formato nome@dominio.com
+    // Formato nome@dominio.com
     private boolean emailValido(String email) {
         return email != null
                 && email.matches("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$");
@@ -145,7 +145,6 @@ public class FrontController extends HttpServlet {
     
     
     
-    //VER QUAIS VÃO SER REMOVIDOS NO LOGOUT
     private void doGetLogout(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         
         HttpSession sessao = req.getSession(false);
@@ -592,12 +591,17 @@ public class FrontController extends HttpServlet {
         int vagaId = Integer.parseInt( req.getParameter("vaga_id") );
         int usuarioId = Integer.parseInt( req.getParameter("usuario_id") );
         
-        String dataEntrada = req.getParameter("data_entrada"); 
+        String dataEntrada = req.getParameter("data_entrada");
         if (dataEntrada != null && !dataEntrada.isBlank()) {
             dataEntrada = dataEntrada.replace('T', ' ');
         }
-        
-        String dataSaida = req.getParameter("data_saida");
+
+        // Saída é opcional: campo em branco vira null (o veículo ainda está no pátio)
+        String dataSaida = vazioParaNulo( req.getParameter("data_saida") );
+        if (dataSaida != null) {
+            dataSaida = dataSaida.replace('T', ' ');
+        }
+
         if (dataSaida != null && dataEntrada != null) {
             LocalDateTime entrada = LocalDateTime.parse(dataEntrada.replace(' ', 'T'));
             LocalDateTime saida = LocalDateTime.parse(dataSaida.replace(' ', 'T'));
