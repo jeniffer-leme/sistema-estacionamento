@@ -65,10 +65,11 @@ CREATE TABLE movimentacao (
 );
 
 
-INSERT INTO tipo_usuario VALUES ( 1, 'Acesso', 'N', 'N', 'N' );
+INSERT INTO tipo_usuario VALUES (1, 'Sem acesso', 'N', 'N', 'N');
+INSERT INTO tipo_usuario VALUES (2, 'Admin', 'S', 'S', 'S');
 
-INSERT INTO usuario (id, nome, email, senha, id_tipo_usuario) 
-VALUES (1, 'Admin', 'admin@email.com', 'd17f25ecfbcc7857f7bebea469308be0b2580943e96d13a3ad98a13675c4bfc2', 1);
+INSERT INTO usuario (id, nome, email, senha, id_tipo_usuario)
+VALUES (1, 'Admin', 'admin@email.com', SHA2(CONCAT('1', '1111'), 256), 2);
 
 
 SELECT * FROM tipo_usuario;
