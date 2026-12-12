@@ -64,6 +64,29 @@ CREATE TABLE movimentacao (
     FOREIGN KEY(usuario_id) REFERENCES usuario(id)
 );
 
+CREATE OR REPLACE VIEW vw_movimentacao_detalhe AS
+SELECT m.id, m.veiculo_id, m.vaga_id, m.usuario_id,
+       m.data_entrada, m.data_saida, m.valor,
+       v.placa  AS veiculo_placa,
+       g.numero AS vaga_numero,
+       u.nome   AS usuario_nome
+FROM movimentacao m
+JOIN veiculo v ON v.id = m.veiculo_id
+JOIN vaga g    ON g.id = m.vaga_id
+JOIN usuario u ON u.id = m.usuario_id;
+
+CREATE OR REPLACE VIEW vw_veiculo_detalhe AS
+SELECT v.id, v.placa, v.modelo, v.cor, v.tipo, v.cliente_id,
+       c.nome AS cliente_nome
+FROM veiculo v
+JOIN cliente c ON c.id = v.cliente_id;
+
+CREATE OR REPLACE VIEW vw_usuario_detalhe AS
+SELECT u.id, u.nome, u.email, u.senha, u.id_tipo_usuario,
+       t.nome AS tipo_usuario_nome
+FROM usuario u
+JOIN tipo_usuario t ON t.id = u.id_tipo_usuario;
+
 
 INSERT INTO tipo_usuario VALUES (1, 'Sem acesso', 'N', 'N', 'N');
 INSERT INTO tipo_usuario VALUES (2, 'Admin', 'S', 'S', 'S');
