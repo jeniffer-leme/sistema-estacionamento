@@ -35,7 +35,7 @@ O sistema controla clientes, veículos, vagas e a entrada e saída de veículos,
 
 | Login | Criar conta |
 |---|---|
-| ![Login](docs/login.png) | ![Cadastro](docs/cadastro.png) |
+| ![Login](<img src="sistema-estacionamento/imagens-telas/tela-login" width="500">) | ![Cadastro](docs/cadastro.png) |
 
 | Menu | Movimentações |
 |---|---|
