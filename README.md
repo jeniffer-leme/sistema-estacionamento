@@ -33,13 +33,39 @@ O sistema controla clientes, veículos, vagas e a entrada e saída de veículos,
 
 ## 📸 Telas
 
-| Login | Criar conta |
+| Criar conta | ID do cadastro|
 |---|---|
-| ![Login](<img src="sistema-estacionamento/imagens-telas/tela-login" width="500">) | ![Cadastro](docs/cadastro.png) |
+| <img src="imagens-telas/tela-cadastro.png" alt="Tela de criar conta" width="500"> | <img src="imagens-telas/tela-id.png" alt="Tela do ID" width="500"> |
 
-| Menu | Movimentações |
+| Login | Principal |
 |---|---|
-| ![Menu](docs/menu.png) | ![Movimentações](docs/movimentacao.png) |
+| <img src="imagens-telas/tela-login.png" alt="Tela de login" width="500"> | <img src="imagens-telas/tela-principal.png" alt="Tela Principal" width="500"> |
+
+| Cadastro Tipo Usuário | Tipo Usuário |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-tipoUsuario.png" alt="Tela de cadastro do Tipo Usuário" width="500"> | <img src="imagens-telas/tabelas/tela-tipoUsuario.png" alt="Tela Tipo Usuário" width="500"> |
+
+| Cadastro Usuário | Usuário |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-usuario.png" alt="Tela de cadastro do Usuario" width="500"> | <img src="imagens-telas/tabelas/tela-usuario.png" alt="Tela Usuarios" width="500"> |
+
+| Cadastro Vaga | Vagas |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-vaga.png" alt="Tela de cadastro de Vagas" width="500"> | <img src="imagens-telas/tabelas/tela-vagas.png" alt="Tela Vagas" width="500"> |
+
+| Cadastro Cliente | Clientes |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-cliente.png" alt="Tela de cadastro do cliente" width="500"> | <img src="imagens-telas/tabelas/tela-clientes.png" alt="Tela Clientes" width="500"> |
+
+| Cadastro Veículo | Veículo |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-veiculo.png" alt="Tela de cadastro do Veiculo" width="500"> | <img src="imagens-telas/tabelas/tela-veiculos.png" alt="Tela Veiculos" width="500"> |
+
+| Cadastro Movimentação | Movimentação |
+|---|---|
+| <img src="imagens-telas/cadastros/cadastro-movimentacao.png" alt="Tela de cadastro do Movimentação" width="500"> | <img src="imagens-telas/tabelas/tela-movimentacao.png" alt="Tela Movimentações" width="500"> |
+
+
 
 ---
  
@@ -221,7 +247,7 @@ erDiagram
 ### 1. Clonar o repositório
  
 ```bash
-git clone https://github.com/<seu-usuario>/sistema-estacionamento.git
+git clone https://github.com/jeniffer-leme/sistema-estacionamento.git
 ```
  
 ### 2. Criar o banco de dados
