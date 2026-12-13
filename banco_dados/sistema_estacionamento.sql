@@ -88,11 +88,14 @@ FROM usuario u
 JOIN tipo_usuario t ON t.id = u.id_tipo_usuario;
 
 
-INSERT INTO tipo_usuario VALUES (1, 'Sem acesso', 'N', 'N', 'N');
-INSERT INTO tipo_usuario VALUES (2, 'Admin', 'S', 'S', 'S');
 
+INSERT INTO tipo_usuario VALUES (1, 'Sem acesso', 'N', 'N', 'N');
+INSERT INTO tipo_usuario VALUES (2, 'Administrador', 'S', 'S', 'S');
+ 
 INSERT INTO usuario (id, nome, email, senha, id_tipo_usuario)
-VALUES (1, 'Admin', 'admin@email.com', SHA2(CONCAT('1', '1111'), 256), 2);
+VALUES (1, 'Admin', 'admin@email.com', SHA2(CONCAT('1', 'admin123'), 256), 2);
+ 
+ALTER TABLE usuario AUTO_INCREMENT = 2;
 
 
 SELECT * FROM tipo_usuario;
